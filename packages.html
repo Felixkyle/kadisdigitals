@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICT Installation Packages & Pricing — KADIS ICT & Engineering Solutions</title>
+  <meta name="description" content="Fixed-price ICT installation packages in Abuja — CCTV, networking and solar, supplied and installed by KADIS in-house engineers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="/images/KADISS.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/images/KADISS.png">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== SHARED SITE CSS (header, footer, base) — identical to index.html ===== */
+    :root{--bg:#0B0C0F;--bg-2:#131519;--bg-3:#1A1D22;--bg-4:#20232A;--ink:#EDEEEC;--ink-dim:#9A9FA8;--ink-dimmer:#5C616A;--line:rgba(255,255,255,.07);--line-bright:rgba(255,255,255,.13);--amber:#D9772E;--amber-deep:#B85F22;--amber-soft:#E8A15E;--moss:#A9B84C;--glow:0 0 60px rgba(217,119,46,.18)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    h1,h2,h3,h4,h5{font-family:'Sora',sans-serif;letter-spacing:-.02em}
+    .mono{font-family:'Space Mono',monospace}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    button{font-family:inherit}
+    ::selection{background:var(--amber-soft);color:#111}
+    body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 15% 8%,rgba(217,119,46,.08),transparent 40%),radial-gradient(circle at 85% 25%,rgba(169,184,76,.045),transparent 35%),radial-gradient(circle at 50% 90%,rgba(217,119,46,.05),transparent 45%);pointer-events:none;z-index:0}
+    .wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,.8,.24,1),transform .8s cubic-bezier(.16,.8,.24,1)}
+    .reveal.in-view{opacity:1;transform:translateY(0)}
+    @media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}*{animation-duration:.01ms!important;scroll-behavior:auto!important}}
+    .topbar{background:var(--bg-2);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-dim)}
+    .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;padding-top:0;padding-bottom:0;flex-wrap:wrap}
+    .topbar .dot{color:var(--amber-soft);margin-right:6px}
+    .topbar-right{display:flex;gap:22px;align-items:center}
+    .topbar-right span.mono{color:var(--amber-soft);font-weight:700}
+    .topbar-right a{transition:color .2s}.topbar-right a:hover{color:var(--ink)}
+    nav{position:sticky;top:0;z-index:50;background:rgba(11,12,15,.82);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+    .nav-inner{display:flex;align-items:center;justify-content:flex-start;height:78px;gap:15px}
+    .logo{flex:0 0 auto;display:flex;align-items:center}
+    .nav-links{display:flex;align-items:center;justify-content:flex-start;gap:20px;flex:1;min-width:0;white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--ink-dim);margin-left:20px}
+    .nav-links a{position:relative;display:inline-flex;align-items:center;padding:8px 0;white-space:nowrap;transition:color .2s}
+    .nav-links a:hover{color:var(--ink)}
+    .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--amber);transition:width .3s cubic-bezier(.16,.8,.24,1)}
+    .nav-links a:hover::after{width:100%}
+    .nav-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+    .nav-actions .btn-primary{white-space:nowrap;font-size:12px;padding:11px 15px}
+    .icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line-bright);display:flex;align-items:center;justify-content:center;color:var(--ink-dim);transition:all .2s;cursor:pointer;position:relative;background:transparent}
+    .icon-btn:hover{border-color:var(--amber);color:var(--amber-soft)}
+    .cart-count{position:absolute;top:-6px;right:-6px;background:var(--amber);color:#0A0B0E;font-size:10px;font-weight:800;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Mono'}
+    .btn-primary{background:var(--amber);color:#0B0C0F;font-weight:700;font-size:14px;padding:11px 22px;border-radius:10px;box-shadow:0 8px 22px rgba(217,119,46,.22);transition:transform .25s cubic-bezier(.16,.8,.24,1),box-shadow .25s,background .25s;white-space:nowrap;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+    .btn-primary:hover{transform:translateY(-2px);background:var(--amber-soft);box-shadow:0 14px 30px rgba(217,119,46,.3)}
+    .btn-ghost{border:1px solid var(--line-bright);color:var(--ink);font-weight:700;font-size:14px;padding:13px 24px;border-radius:10px;transition:all .25s cubic-bezier(.16,.8,.24,1);display:flex;align-items:center;gap:8px}
+    .btn-ghost:hover{border-color:var(--amber);background:rgba(217,119,46,.06);transform:translateY(-2px)}
+    .search-row{border-bottom:1px solid var(--line);background:var(--bg);padding:16px 0;position:sticky;top:78px;z-index:45}
+    .search-row .wrap{z-index:56;display:flex;gap:14px;align-items:center}
+    .mega-wrap{position:relative}
+    .cat-trigger{display:flex;align-items:center;gap:10px;background:var(--bg-3);border:1px solid var(--line-bright);border-radius:10px;padding:13px 18px;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;transition:border-color .2s;color:var(--ink)}
+    .cat-trigger:hover,.cat-trigger.active{border-color:var(--amber)}
+    .cat-trigger .bars{display:flex;flex-direction:column;gap:3px}
+    .cat-trigger .bars span{width:14px;height:2px;background:var(--amber-soft);display:block;border-radius:1px}
+    .cat-trigger .chev{color:var(--ink-dimmer);font-size:11px;transition:transform .2s}
+    .cat-trigger.active .chev{transform:rotate(180deg)}
+    .search-bar{flex:1;display:flex;align-items:center;background:var(--bg-2);border:1px solid var(--line-bright);border-radius:10px;overflow:hidden;transition:border-color .2s}
+    .search-bar:focus-within{border-color:var(--amber)}
+    .search-bar input{flex:1;background:transparent;border:none;outline:none;color:var(--ink);padding:13px 16px;font-size:14px;font-family:'Manrope'}
+    .search-bar input::placeholder{color:var(--ink-dimmer)}
+    .search-bar .go{background:var(--amber);color:#0B0C0F;border:none;padding:13px 22px;font-weight:800;font-size:14px;cursor:pointer;flex-shrink:0;transition:background .2s}
+    .search-bar .go:hover{background:var(--amber-soft)}
+    .mega-backdrop{position:fixed;inset:0;z-index:40;background:rgba(6,7,9,.6);opacity:0;pointer-events:none;transition:opacity .25s ease}
+    @media (max-width:900px){.mega-backdrop.show{opacity:1;pointer-events:auto}}
+    .mega-menu{position:absolute;top:calc(100% + 12px);left:0;width:min(920px,92vw);background:var(--bg-2);border:1px solid var(--line-bright);border-radius:16px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.65);display:none;grid-template-columns:repeat(4,1fr);gap:26px;z-index:60;max-height:70vh;overflow-y:auto}
+    .mega-menu.open{display:grid}
+    .mega-col h6{font-family:'Space Mono';font-size:11px;letter-spacing:.05em;color:var(--amber-soft);text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+    .mega-col a{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink-dim);padding:6px 0;transition:color .2s}
+    .mega-col a:hover{color:var(--amber-soft)}
+    .mega-col a small{color:var(--ink-dimmer);font-family:'Space Mono';font-size:10.5px;flex-shrink:0}
+    footer{border-top:1px solid var(--line);background:var(--bg-2)}
+    .foot-promo{background:linear-gradient(115deg,rgba(217,119,46,.10),rgba(169,184,76,.04));border-bottom:1px solid var(--line);padding:22px 0}
+    .foot-promo .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .foot-promo p{font-size:13.5px;color:#fff;max-width:760px;line-height:1.7}
+    .foot-promo b{color:var(--ink)}
+    .foot-promo .btn-primary{flex-shrink:0}
+    .foot-contact{padding:26px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-dim);line-height:1.9}
+    .foot-contact .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
+    .foot-contact strong{color:var(--ink);font-weight:700}
+    .foot-contact a{color:var(--amber-soft);font-weight:700}
+    .foot-contact .fc-block{max-width:520px}
+    .foot-main{padding:56px 0 40px}
+    .foot-grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:40px;margin-bottom:0}
+    .foot-col h5{font-size:13px;color:var(--ink);margin-bottom:18px;font-family:'Space Mono';letter-spacing:.05em;text-transform:uppercase}
+    .foot-col a{display:block;font-size:13.5px;color:rgb(167,157,157);margin-bottom:12px;transition:color .2s}
+    .foot-col a:hover{color:var(--amber-soft)}
+    .foot-topics{padding:30px 0;border-top:1px solid var(--line)}
+    .foot-topics h5{font-size:13px;color:var(--ink);margin-bottom:16px;font-family:'Space Mono';letter-spacing:.05em;text-transform:uppercase}
+    .foot-topics-row{display:flex;flex-wrap:wrap;gap:8px}
+    .foot-topics-row a{font-size:12.5px;color:rgb(215,213,213);background:var(--bg-3);border:1px solid var(--line-bright);border-radius:100px;padding:7px 14px;transition:border-color .2s,color .2s;white-space:nowrap}
+    .foot-topics-row a:hover{border-color:var(--amber);color:var(--amber-soft)}
+    .foot-links-line{padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-dim);display:flex;flex-wrap:wrap;gap:8px 0;align-items:center;justify-content:center;text-align:center}
+    .foot-links-line a{color:var(--amber-soft);font-weight:700}
+    .foot-links-line .sep{color:var(--ink-dimmer);margin:0 10px}
+    .foot-bank{padding:16px 0;font-size:12.5px;color:rgb(218,217,217);border-bottom:1px solid var(--line);text-align:center}
+    .foot-bank strong{color:var(--amber-soft)}
+    .foot-bottom{padding:22px;display:flex;justify-content:space-between;font-size:12.5px;color:rgb(218,217,217);flex-wrap:wrap;gap:4px;align-items:center}
+    .social-row{display:flex;gap:10px}
+    .social-row a{width:36px;height:36px;border-radius:9px;border:1px solid var(--line-bright);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--ink-dim);transition:all .2s}
+    .social-row a:hover{border-color:var(--amber);color:var(--amber-soft);transform:translateY(-2px)}
+    .wa-float{position:fixed;bottom:26px;right:26px;z-index:70;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C4A);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(37,211,102,.35);font-size:26px;color:#fff;transition:transform .25s cubic-bezier(.16,.8,.24,1)}
+    .wa-float:hover{transform:scale(1.08)}
+    @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}.mega-menu{grid-template-columns:1fr 1fr}.search-row .wrap{flex-wrap:wrap}.search-row{position:static}}
+    .whatsapp-channel{display:inline-flex;align-items:center;gap:14px;width:fit-content;padding:13px 18px;text-decoration:none;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);color:var(--ink);transition:all .25s ease}
+    .whatsapp-channel:hover{transform:translateY(-2px);border-color:rgba(37,211,102,.45);background:rgba(37,211,102,.07)}
+    .whatsapp-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#25D366;color:#fff;font-size:21px}
+    .whatsapp-content{display:flex;flex-direction:column;gap:3px}
+    .whatsapp-content strong{font-size:14px;font-weight:700;line-height:1.2}
+    .whatsapp-content small{font-size:11px;color:var(--ink-dim);line-height:1.3}
+    .whatsapp-arrow{margin-left:8px;font-size:19px;color:var(--amber);transition:transform .25s ease}
+    .whatsapp-channel:hover .whatsapp-arrow{transform:translateX(4px)}
+
+    /* ===== PACKAGES PAGE ONLY ===== */
+    .p-hero{padding:72px 0 36px;position:relative}
+    .p-hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+    .p-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono';font-size:12px;letter-spacing:.08em;color:var(--amber-soft);background:rgba(199,104,31,.08);border:1px solid rgba(186,93,23,.35);padding:7px 14px;border-radius:100px;margin-bottom:22px}
+    .p-eyebrow::before{content:'●';color:var(--moss);font-size:8px}
+    .p-hero h1{font-size:52px;font-weight:800;line-height:1.05;margin-bottom:20px}
+    .p-hero h1 .grad{background:linear-gradient(100deg,var(--amber) 10%,var(--amber-soft) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .p-hero p{font-size:16.5px;color:var(--ink-dim);line-height:1.7;max-width:520px;margin-bottom:28px}
+    .p-hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+    .p-perks{display:grid;gap:12px}
+    .p-perk{display:flex;gap:14px;align-items:center;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .3s,transform .3s}
+    .p-perk:hover{border-color:rgba(217,119,46,.3);transform:translateX(4px)}
+    .p-perk i{width:40px;height:40px;border-radius:11px;flex-shrink:0;background:linear-gradient(150deg,var(--bg-4),var(--bg-3));border:1px solid var(--line-bright);display:flex;align-items:center;justify-content:center;color:var(--amber-soft);font-size:16px}
+    .p-perk b{display:block;font-size:14px;font-family:'Sora'}
+    .p-perk span{font-size:12.5px;color:var(--ink-dim)}
+    .p-search{position:relative;margin-bottom:22px}
+    .p-search i{position:absolute;left:50px;top:50%;transform:translateY(-50%);color:var(--amber-soft);font-size:14px;z-index:3}
+    .p-search input{width:100%;background:var(--bg-2);border:1px solid var(--line-bright);border-radius:12px;color:var(--ink);padding:14px 16px 14px 44px;font:inherit;font-size:14px;outline:none}
+    .p-search input:focus{border-color:var(--amber)}
+    @media (max-width:640px){.p-search i{left:34px}}
+    .p-tabs{position:sticky;top:78px;z-index:30;background:rgba(11,12,15,.88);backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+    .p-tabs .wrap{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+    .p-tabs a{flex-shrink:0;display:flex;align-items:center;gap:8px;background:var(--bg-2);border:1px solid var(--line-bright);border-radius:100px;padding:9px 18px;font-size:13px;font-weight:700;color:var(--ink-dim);transition:all .2s}
+    .p-tabs a i{color:var(--amber-soft)}
+    .p-tabs a:hover,.p-tabs a.on{border-color:var(--amber);color:var(--ink);background:rgba(217,119,46,.08)}
+    .p-cat{padding:70px 0 10px;scroll-margin-top:150px}
+    .p-cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+    .p-cat-head .num{font-family:'Space Mono';font-size:12px;color:var(--amber-soft);letter-spacing:.08em;display:block;margin-bottom:10px}
+    .p-cat-head h2{font-size:32px;font-weight:800;display:flex;align-items:center;gap:14px}
+    .p-cat-head h2 i{width:48px;height:48px;border-radius:13px;background:linear-gradient(150deg,var(--bg-4),var(--bg-3));border:1px solid var(--line-bright);display:inline-flex;align-items:center;justify-content:center;color:var(--amber-soft);font-size:19px}
+    .p-cat-head p{color:var(--ink-dim);font-size:14.5px;max-width:400px;line-height:1.6}
+    .p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .p-card{background:var(--bg-2);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .35s cubic-bezier(.16,.8,.24,1),border-color .35s,box-shadow .35s}
+    .p-card:hover{transform:translateY(-6px);border-color:rgba(217,119,46,.32);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+    .p-img{background:#fff;margin:16px 16px 0;border-radius:15px;padding:24px;display:flex;align-items:center;justify-content:center;min-height:210px;position:relative}
+    .p-img img{max-height:180px;width:auto;object-fit:contain}
+    .p-badge{position:absolute;top:12px;left:12px;font-family:'Space Mono';font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:7px;background:var(--moss);color:#12140A}
+    .p-incl{position:absolute;top:12px;right:12px;font-family:'Space Mono';font-size:10px;font-weight:700;padding:5px 10px;border-radius:7px;background:#0B0C0F;color:var(--amber-soft)}
+    .p-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+    .p-body h3{font-size:20px;font-weight:800;line-height:1.25;margin-bottom:8px}
+    .p-body .d{font-size:13.5px;color:var(--ink-dim);line-height:1.6;margin-bottom:16px}
+    .p-body ul{list-style:none;margin-bottom:20px;padding-top:16px;border-top:1px solid var(--line)}
+    .p-body li{position:relative;padding-left:24px;font-size:13.5px;color:var(--ink-dim);line-height:1.55;margin-bottom:10px}
+    .p-body li::before{content:'\f00c';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;left:0;top:1px;font-size:11px;color:var(--amber-soft)}
+    .p-price{display:flex;align-items:baseline;gap:12px;margin:auto 0 18px}
+    .p-price .old{color:var(--ink-dimmer);text-decoration:line-through;font-size:15px}
+    .p-price .new{font-family:'Sora';font-size:28px;font-weight:800;color:var(--amber)}
+    .p-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+    .p-actions .btn-primary{justify-content:center;padding:14px 16px}
+    .p-actions .btn-ghost{justify-content:center;padding:13px 14px;font-size:13.5px;background:rgba(255,255,255,.05);border:1px solid rgba(232,161,94,.6);color:#fff;font-weight:700;cursor:pointer}
+.p-actions .btn-ghost:hover{background:rgba(217,119,46,.18);border-color:var(--amber)}
+    .p-actions .btn-primary{background:var(--amber-deep);color:#fff;font-weight:800}
+    .p-actions .btn-primary:hover{background:var(--amber);color:#fff}
+    .p-empty{padding:34px;text-align:center;color:var(--ink-dim);background:var(--bg-2);border:1px dashed var(--line-bright);border-radius:18px}
+    .p-steps{padding:80px 0 20px}
+    .p-steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+    .p-step{background:linear-gradient(160deg,var(--bg-3),var(--bg-2));border:1px solid var(--line);border-radius:18px;padding:26px 22px;transition:border-color .3s,transform .3s}
+    .p-step:hover{border-color:rgba(217,119,46,.3);transform:translateY(-4px)}
+    .p-step .n{font-family:'Space Mono';font-size:12px;color:var(--ink-dimmer);display:block;margin-bottom:16px}
+    .p-step h4{font-size:16.5px;margin-bottom:8px}
+    .p-step p{font-size:13px;color:var(--ink-dim);line-height:1.6}
+    .p-sec-head h2{font-size:32px;font-weight:800}
+    .p-sec-head .sec-eyebrow{font-family:'Space Mono';font-size:12px;color:var(--amber-soft);letter-spacing:.08em;margin-bottom:10px;display:block}
+    .cta-band{background:linear-gradient(120deg,rgba(217,119,46,.12),rgba(169,184,76,.05));border:1px solid rgba(217,119,46,.22);border-radius:24px;padding:60px;text-align:center;margin:80px 0 90px}
+    .cta-band h2{font-size:32px;margin-bottom:14px}
+    .cta-band p{color:#fff;margin:0 auto 30px;max-width:480px}
+    .cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    /* order popup (same look as the home page popup) */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(5,6,8,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+    .modal-backdrop.open{display:flex}
+    .modal{background:var(--bg-2);border:1px solid var(--line-bright);border-radius:20px;max-width:460px;width:100%;padding:32px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.7);max-height:92vh;overflow-y:auto;animation:pop .35s cubic-bezier(.16,.8,.24,1)}
+    @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    .modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--bg-3);color:var(--ink-dim);border:1px solid var(--line-bright);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+    .modal-close:hover{color:var(--ink);border-color:var(--amber)}
+    .modal-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--amber),var(--amber-deep));display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 10px 24px rgba(217,119,46,.3);color:#0B0C0F;font-size:22px}
+    .modal h3{font-size:22px;font-weight:800;text-align:center;margin-bottom:8px}
+    .modal .sub{text-align:center;font-size:13.5px;color:var(--ink-dim);margin-bottom:24px;line-height:1.55}
+    .pay-box{background:var(--bg-3);border:1px solid var(--line-bright);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+    .pay-head{font-family:'Space Mono';font-size:10.5px;letter-spacing:.08em;color:var(--amber-soft);text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+    .pay-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;margin-bottom:10px}.pay-row:last-child{margin-bottom:0}
+    .pay-row .lbl{color:var(--ink-dimmer);font-family:'Space Mono';font-size:11px}
+    .pay-row .val{color:var(--ink);font-weight:700;text-align:right;font-size:13.5px;display:flex;align-items:center}
+    .copy-btn{background:transparent;color:var(--amber-soft);font-size:11px;font-weight:700;padding:4px 8px;border:1px solid var(--line-bright);border-radius:6px;margin-left:8px;cursor:pointer;transition:all .2s}
+    .copy-btn:hover{border-color:var(--amber);color:var(--amber)}
+    .modal-note{font-size:12.5px;color:var(--ink-dim);line-height:1.6;text-align:center;padding:14px 10px;margin-bottom:18px;background:rgba(217,119,46,.05);border:1px solid rgba(217,119,46,.15);border-radius:10px}
+    .modal-note b{color:var(--amber-soft)}
+    .modal-cta{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#0B0C0F;font-weight:800;font-size:14.5px;padding:15px 22px;border-radius:12px;width:100%;transition:transform .25s,background .25s;box-shadow:0 10px 24px rgba(37,211,102,.25)}
+    .modal-cta:hover{transform:translateY(-2px);background:#1fbd5a}
+    .modal-cta.alt{background:transparent;color:var(--ink);border:1px solid var(--line-bright);box-shadow:none;margin-top:10px}
+    @media (max-width:980px){.p-hero .wrap{grid-template-columns:1fr}.p-hero h1{font-size:38px}.p-grid{grid-template-columns:repeat(2,1fr)}.p-steps-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.p-hero{padding:44px 0 24px}.p-hero h1{font-size:30px}.p-hero p{font-size:15px}.p-hero-cta a{flex:1 1 100%;justify-content:center;text-align:center}.p-img{min-height:170px}.p-img img{max-height:150px}.p-body{padding:20px 18px 20px}.p-price .new{font-size:24px}.p-actions{grid-template-columns:1fr 1.5fr}.p-steps{padding-top:56px}.p-cat{padding-top:48px}.cta-buttons a{flex:1 1 100%;justify-content:center}.p-grid,.p-steps-grid{grid-template-columns:1fr}.p-cat-head h2{font-size:26px}.cta-band{padding:36px 22px}.modal{padding:26px 22px}.wrap{padding:0 20px}}
+
+    /* ===== NO SIDEWAYS SCROLL, ANY SCREEN ===== */
+    html{max-width:100%;overflow-x:hidden}
+    body{max-width:100%;position:relative}
+    @supports (overflow:clip){html{overflow-x:clip}body{overflow-x:clip}}
+    html,body{touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
+    .p-tabs .wrap{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+    img,svg,video,iframe{max-width:100%}
+    .p-body h3,.p-body li,.p-body .d,.modal,.modal *{overflow-wrap:anywhere}
+    /* ===== MOBILE FIT (header rows) ===== */
+    .search-bar,.search-bar input{min-width:0}
+    @media (max-width:900px){
+      .topbar .wrap{height:auto;padding-top:7px;padding-bottom:7px;gap:2px 12px;justify-content:flex-start}
+      .topbar{font-size:11.5px;line-height:1.4}
+      .topbar-right{gap:12px;flex-wrap:wrap}
+      .search-row{padding:12px 0}
+      .search-row .wrap{gap:10px}
+      .search-bar{flex:1 1 220px;min-width:0}
+      .search-bar input{width:100%;padding:12px 12px}
+      .search-bar .go{padding:12px 16px}
+      .cat-trigger{padding:12px 14px}
+    }
+    @media (max-width:640px){
+      .nav-inner{height:68px;gap:10px}
+      .nav-actions{margin-left:auto;gap:8px}
+      .nav-actions .btn-primary{padding:10px 12px;font-size:11.5px}
+      .search-row .wrap>.mega-wrap,.search-row .wrap>.search-bar{flex:1 1 100%}
+      .cat-trigger{width:100%}
+      .foot-grid{grid-template-columns:1fr}
+      .foot-bottom{justify-content:center;text-align:center;gap:12px}
+      .foot-promo .btn-primary,.whatsapp-channel{width:100%;justify-content:center}
+      .p-hero .wrap,.p-perks,.p-card{min-width:0}
+    }
+  </style>
+  <link rel="stylesheet" href="topbar-mobile.css">
+</head>
+
+<body>
+
+  <!-- ===== HEADER (identical to index.html) ===== -->
+  <div class="topbar">
+    <div class="wrap">
+      <div><span class="dot">●</span>Same-day delivery : Abuja all orders; Nasarawa · Niger · Kaduna · Kogi </div>
+      <div class="topbar-right">
+        <span>orders before 12 noon</span>
+        <a class="mono" href="tel:08061379390">📞 0806 137 9390</a>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="logo" href="index.html" style="margin-bottom:16px;">
+        <img src="images/KADISS.png" alt="Kadis" style="height:38px; width:auto; border-radius:8px;">
+      </a>
+      <div class="nav-links">
+        <a href="index.html#solutions">Digital Solutions</a>
+        <a href="installation.html">ICT Engineering</a>
+        <a href="staffing.html">ICT Staffing</a>
+        <a href="training.html">ICT Training</a>
+        <a href="join.html">Join our Team</a>
+        <a href="rental.html">Equipment Rentals</a>
+        <a href="Allcategory.html">Store</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="nav-actions">
+        <a class="icon-btn" href="cart.html">🛒<span class="cart-count">0</span></a>
+        <a class="btn-primary" href="#" data-open-solution>Request a Solution</a>
+      </div>
+    </div>
+  </nav>
+
+  
+
+  <!-- ===== PAGE CONTENT ===== -->
+  <header class="p-hero">
+    <div class="wrap">
+      <div>
+        <span class="p-eyebrow">INSTALLATION PACKAGES · FIXED PRICES</span>
+        <h1>ICT Installation <span class="grad">Packages &amp; Pricing</span></h1>
+        <p>Equipment plus professional installation, bundled at one clear price. Choose a package, pay by transfer and confirm on WhatsApp — our in-house engineers handle the rest.</p>
+        <div class="p-hero-cta">
+          <a class="btn-primary" href="#cctv">Browse packages ↓</a>
+          <a class="btn-ghost" href="#" data-open-solution>Request a custom solution</a>
+        </div>
+      </div>
+      <div class="p-perks">
+        <div class="p-perk"><i class="fa-solid fa-screwdriver-wrench"></i><div><b>Installation included</b><span>Mounted, configured and tested</span></div></div>
+        <div class="p-perk"><i class="fa-solid fa-shield-halved"></i><div><b>Genuine, warrantied equipment</b><span>No grey-market gambles</span></div></div>
+        <div class="p-perk"><i class="fa-solid fa-headset"></i><div><b>After-sales support</b><span>Repairs, maintenance and spares</span></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="p-tabs"><div class="wrap" id="tabs"></div></div>
+
+  <main class="wrap" id="root"><p class="p-empty">Loading packages…</p></main>
+
+  <section class="p-steps wrap">
+    <div class="p-sec-head reveal">
+      <span class="sec-eyebrow">HOW IT WORKS</span>
+      <h2>From order to working system</h2>
+    </div>
+    <div class="p-steps-grid">
+      <div class="p-step reveal"><span class="n">01</span><h4>Pick a package</h4><p>Choose the bundle that matches your space and budget.</p></div>
+      <div class="p-step reveal"><span class="n">02</span><h4>Pay by transfer</h4><p>Transfer to our official account and send the receipt on WhatsApp.</p></div>
+      <div class="p-step reveal"><span class="n">03</span><h4>Site visit &amp; install</h4><p>An engineer schedules the visit and installs everything on site.</p></div>
+      <div class="p-step reveal"><span class="n">04</span><h4>Test &amp; hand over</h4><p>We test, walk you through it and stay on call for support.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta-band reveal">
+      <h2>Don't see what you need?</h2>
+      <p>Tell a Kadis engineer your requirement and we'll quote a custom installation — same team, no middlemen.</p>
+      <div class="cta-buttons">
+        <a class="btn-primary" href="#" data-open-solution>Request a Solution →</a>
+        <a class="btn-ghost" href="https://wa.me/2348061379390">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- order popup -->
+  <div class="modal-backdrop" id="payModal" onclick="if(event.target===this)closePkg()">
+    <div class="modal">
+      <button class="modal-close" onclick="closePkg()" aria-label="Close">✕</button>
+      <div class="modal-icon"><i class="fa-solid fa-credit-card"></i></div>
+      <h3>Complete Your Order</h3>
+      <p class="sub" id="modalItem"></p>
+      <div class="pay-box">
+        <div class="pay-head">Payment Details</div>
+        <div class="pay-row"><span class="lbl">Account Name</span><span class="val">E-Franky Global Services Limited</span></div>
+        <div class="pay-row"><span class="lbl">Bank</span><span class="val">GTBank</span></div>
+        <div class="pay-row"><span class="lbl">Account No.</span><span class="val">0424528897<button class="copy-btn" id="copyBtn" onclick="copyAcct()">Copy</button></span></div>
+      </div>
+      <div class="modal-note">Once you've made the transfer, please send the receipt to us on WhatsApp at <b>0806 137 9390</b>.</div>
+      <a class="modal-cta" id="waLink" href="https://wa.me/2348061379390" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Continue on WhatsApp</a>
+      <a class="modal-cta alt" id="askLink" href="https://wa.me/2348061379390" target="_blank" rel="noopener">Ask a question first</a>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER (identical to index.html) ===== -->
+  <footer>
+    <div class="foot-promo">
+      <div class="wrap">
+        <p><b>Shop & order now</b> — or place your order via phone call or WhatsApp message. We also do door-step
+          delivery within Abuja and 4 surrounding states.</p>
+        <a class="btn-primary" href="https://wa.me/2348061379390">Order on WhatsApp →</a>
+      </div>
+    </div>
+
+    <div class="foot-contact" id="contact">
+      <div class="wrap">
+        <div class="fc-block">
+          <strong>Office / Shop Address:</strong> Head of Service, Block B, 8th Floor (Rm 301), Federal Secretariat,
+          CBD/Maitama, Abuja, Nigeria.
+          — or
+          Apo Urban Market, Apo, opposite Apo Shoprite, after NNPC/Dankogi Junction, Shop F1119, Abuja.
+        </div>
+        <div class="fc-block">
+          <strong>WhatsApp / Hotline:</strong> <a href="tel:08061379390">0806 137 9390</a>, <a
+            href="tel:08024207231">0802 420 7231</a><br>
+          <strong>E-mail:</strong> <a href="mailto:kadisdigitals@gmail.com">kadisdigitals@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="foot-main">
+        <div class="foot-grid">
+          <div class="foot-col">
+            <a class="logo" href="index.html" style="margin-bottom:16px;">
+              <img src="images/KADISS.png" alt="Kadis" style="height:38px; width:auto; border-radius:8px;">
+            </a>
+            <p style="color:var(--ink-dim); font-size:13.5px; line-height:1.7; max-width:280px;">Abuja's No. 1 ICT
+              Ecosystem — gadgets, security, smart home, satellite & digital solutions, delivered door-step.</p>
+          </div>
+          <div class="foot-col">
+            <h5>Shop</h5>
+            <a href="security.html">Security Systems</a>
+            <a href="category.html?cat=cctv-camera">CCTV Cameras</a>
+            <a href="smart.html">Smart Home</a>
+            <a href="wifi.html">Wifi / Mifi / Routers</a>
+            <a href="satellite.html">Starlink</a>
+            <a href="gadgets.html">Phone Accessories</a>
+            <a href="ps.html">Games & Consoles</a>
+            <a href="solar.html">Solar & Batteries</a>
+            <a href="cables.html">Cables, Wires & Adapters</a>
+            <a href="ict_tools.html">ICT Engineering Tools</a>
+            <a href="electronic_converter.html">Electronic Converters & OTG</a>
+            <a href="ringlights.html">Ring lights</a>
+            <a href="satellite.html">Tv Decoders & Satellite Accessories</a>
+          </div>
+          <div class="foot-col">
+            <h5>Services</h5>
+            <a href="installation.html">ICT Installations & Engineering</a>
+            <a href="techforce.html">TechForce</a>
+            <a href="dts.html">Digital Transformation (KDTS)</a>
+            <a href="rental.html">Equipment Rentals</a>
+            <a href="security.html">Security Systems</a>
+            <a href="skillab.html">Tech SkillLab</a>
+            <a href="satelliteinstall.html">Satellite Solutions</a>
+            <a href="smartiot.html">Smart Home & IoT</a>
+            <a href="eventmedia.html">Event & Media</a>
+            <a href="projects.html">Projects</a>
+            <a href="delivery.html">Delivery</a>
+            <a href="installation.html">Starlink Installations</a>
+            <a href="security.html">Security Systems</a>
+            <a href="installation.html">AC & Freezer installation</a>
+            <a href="satelliteinstall.html">Satellite Installation</a>
+            <a href="source.html">Request Equipment</a>
+            <a href="training.html">ICT Training</a>
+            <a href="join.html">Join Our Team</a>
+          </div>
+          <div class="foot-col">
+            <div class="foot-col">
+              <h5>Contact</h5>
+              <a href="tel:08024207231">0802 420 7231</a>
+              <a href="#"> Head of Service, Block B, 8th Floor (Rm 301), Federal Secretariat, CBD/Maitama, Abuja,
+                Nigeria.</a>
+              <a href="#">KADIS SHOP : Apo Urban Market, Apo, opposite Apo Shoprite, after NNPC/Dankogi Junction,
+                Shop F1119, Abuja.</a>
+              <a href="mailto:kadisdigitals@gmail.com">kadisdigitals@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot-topics">
+          <h5>Blog Categories</h5>
+          <div class="foot-topics-row" data-blog-cats>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-topics">
+        <h5>Tips, Skills, Solutions & Updates</h5>
+        <div class="foot-topics-row">
+          <a href="tips.html#post-smart-door-lock-installation-in-abuja">Smart Door Lock Install</a>
+          <a href="tips.html#post-smart-locks-for-schools-and-offices">Locks for Schools & Offices</a>
+          <a href="tips.html#post-how-smart-locks-work-with-cctv-systems">Smart Locks & CCTV</a>
+          <a href="tips.html#post-future-of-smart-lock-technology">Future of Smart Locks</a>
+          <a href="tips.html#post-smart-secure-schools-abuja">Smart & Secure Schools</a>
+          <a href="tips.html#post-from-manual-records-to-smart-schools">School Management Systems</a>
+          <a href="tips.html#post-transforming-school-management-abuja">School ERP Systems</a>
+          <a href="tips.html#post-smart-lock-installation-mistakes-to-avoid">Lock Install Mistakes</a>
+          <a href="tips.html#post-how-to-secure-your-property-with-smart-locks">Secure Your Property</a>
+          <a href="tips.html#post-smart-access-using-rfid-and-biometrics">RFID & Biometric Access</a>
+          <a href="tips.html#post-best-smart-lock-brands-in-nigeria">Best Smart Lock Brands</a>
+          <a href="tips.html#post-smart-locks-for-gates-and-main-doors">Locks for Gates & Doors</a>
+          <a href="tips.html#post-voice-controlled-smart-locks-explained">Voice-Controlled Locks</a>
+          <a href="tips.html#post-smart-lock-security-features-to-know">Smart Lock Features</a>
+          <a href="tips.html#post-keyless-entry-systems-explained">Keyless Entry Systems</a>
+          <a href="tips.html#post-smart-lock-maintenance-tips">Smart Lock Maintenance</a>
+          <a href="tips.html#post-why-renting-event-ict-equipment-in-abuja-saves-money">Why Rent Event & ICT Gear</a>
+          <a href="tips.html#post-abuja-equipment-rentals">Abuja Equipment Rentals</a>
+          <a href="tips.html#post-smart-locks-with-mobile-app-control">App-Controlled Locks</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-links-line">
+      Trusted Equipment Rentals for ICT, Events & Security — <a href="rental.html">Click here to rent now</a>
+      <span class="sep">|</span>
+      <a href="index.html#faqs">Frequently Asked Questions</a>
+      <span class="sep">|</span>
+      <a href="index.html#about">About Kadis</a>
+    </div>
+
+    <div class="foot-bank">
+      <strong>NB:</strong> All payments should be made to this bank account only: E-Franky Global Services Limited —
+      GTBank: 0424528897.
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2020–2026 KADISDIGITALS · All Rights Reserved</span>
+      <div class="social-row">
+        <a href="https://web.facebook.com/kadisdigitals" aria-label="Facebook">f</a>
+        <a href="https://www.instagram.com/kadisdigitals" aria-label="Instagram">ig</a>
+        <a href="https://www.youtube.com/@kadisdigitals" aria-label="YouTube">yt</a>
+        <a href="https://www.tiktok.com/@kadisdigitals" aria-label="TikTok">tt</a>
+      </div>
+      <span>Powered by E-Franky Global Services Limited</span>
+    </div>
+    <a href="https://whatsapp.com/channel/0029VaxUvHk3gvWa5WhtZ03K" class="whatsapp-channel" target="_blank"
+      rel="noopener noreferrer" aria-label="Follow KADIS ICT & Media Solutions on WhatsApp">
+      <span class="whatsapp-icon" aria-hidden="true">
+        <i class="fab fa-whatsapp"></i>
+      </span>
+      <span class="whatsapp-content">
+        <strong>Follow KADIS on WhatsApp</strong>
+        <small>Get updates, solutions & tech insights</small>
+      </span>
+      <span class="whatsapp-arrow" aria-hidden="true">→</span>
+    </a>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/2348061379390" aria-label="Chat on WhatsApp">💬</a>
+
+  <script>
+    // mega menu (same as index.html)
+    function toggleMega() {
+      document.getElementById('megaMenu').classList.toggle('open');
+      document.getElementById('catTrigger').classList.toggle('active');
+      document.getElementById('megaBackdrop').classList.toggle('show');
+    }
+    function closeMega() {
+      document.getElementById('megaMenu').classList.remove('open');
+      document.getElementById('catTrigger').classList.remove('active');
+      document.getElementById('megaBackdrop').classList.remove('show');
+    }
+    document.addEventListener('click', e => {
+      const w = document.querySelector('.mega-wrap');
+      if (!w.contains(e.target)) closeMega();
+    });
+  </script>
+
+  <script src="cart.js"></script>
+  <script src="productdetails.js"></script>
+  <script src="Quickview.js"></script>
+  <script src="site-search.js"></script>
+  <script src="request-solution.js"></script>
+  <script src="responsive.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="blog-categories.js"></script>
+  <script src="packages.js"></script>
+
+  <script>
+    document.querySelectorAll('a[href*="wa.me"], a[href*="instagram.com"], a[href*="facebook.com"], a[href*="tiktok.com"], a[href*="youtube.com"], a[href*="twitter.com"], a[href*="x.com"], a[href*="linkedin.com"]').forEach(function (link) {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener');
+    });
+  </script>
+</body>
+
+</html>

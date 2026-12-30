@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KADIS Blog | KADIS ICT & Engineering Solutions, Abuja</title>
+    <!-- Default tags: used when a link is shared. renderPost() below replaces them
+         with the real title, description and image of each article. -->
+    <meta name="description"
+        content="Guides, tips and updates on ICT, security, smart home and equipment from KADIS ICT & Engineering Solutions, Abuja.">
+    <meta property="og:site_name" content="KADIS ICT & Engineering Solutions">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="KADIS Blog">
+    <meta property="og:description"
+        content="Guides, tips and updates on ICT, security, smart home and equipment from KADIS, Abuja.">
+    <meta property="og:image" content="https://kadisdigitals.com/images/KADISS.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0C0B09;
+            --ink-2: #131210;
+            --ink-3: #1B1916;
+            --paper: #EFEAE0;
+            --paper-dim: #A79C89;
+            --paper-dimmer: #6B6255;
+            --rule: rgba(239, 234, 224, 0.10);
+            --rule-strong: rgba(239, 234, 224, 0.20);
+            --amber: #D9772E;
+            --amber-soft: #E8A15E;
+            --bg: var(--ink);
+            --bg-2: var(--ink-2);
+            --bg-3: var(--ink-3);
+            --line: var(--rule);
+            --line-bright: var(--rule-strong);
+            --ink-dim: var(--paper-dim);
+            --ink-dimmer: var(--paper-dimmer);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--paper);
+            font-family: 'Source Serif 4', serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .body .rich .post-img {
+            margin: 34px 0;
+            border: 1px solid var(--rule-strong);
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--ink-2);
+        }
+
+        .body .rich .post-img img,
+        .body .rich img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ::selection {
+            background: var(--amber-soft);
+            color: #161310;
+        }
+
+        .wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ---------- Nav ---------- */
+        nav {
+            border-bottom: 1px solid var(--rule);
+            padding: 18px 0;
+            background: var(--bg);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            row-gap: 10px;
+            column-gap: 20px;
+            flex: 1;
+            min-width: 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ink-dim);
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 0;
+            white-space: nowrap;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--amber);
+            transition: width .3s cubic-bezier(.16, .8, .24, 1);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ---------- Article ---------- */
+        .article {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 56px 32px 40px;
+        }
+
+        .crumbs {
+            font-family: 'Manrope', sans-serif;
+            font-size: 12.5px;
+            color: var(--paper-dimmer);
+            margin-bottom: 30px;
+        }
+
+        .crumbs a {
+            color: var(--paper-dim);
+            transition: color .2s;
+        }
+
+        .crumbs a:hover {
+            color: var(--amber-soft);
+        }
+
+        .crumbs span {
+            margin: 0 8px;
+        }
+
+        .cat {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--amber-soft);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .cat a:hover {
+            text-decoration: underline;
+        }
+
+        .article h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+            margin-bottom: 18px;
+        }
+
+        .dek {
+            font-size: 18px;
+            line-height: 1.7;
+            color: rgb(213, 209, 209);
+            margin-bottom: 14px;
+        }
+
+        .meta {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--paper-dimmer);
+            margin-bottom: 34px;
+        }
+
+        .article figure {
+            margin: 0 0 38px;
+            border: 1px solid var(--rule-strong);
+            border-radius: 4px;
+            background: var(--ink-2);
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+
+        .article figure img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .article figure.img-missing {
+            display: none;
+        }
+
+        .body p {
+            font-size: 17px;
+            line-height: 1.82;
+            color: var(--paper);
+            margin-bottom: 24px;
+            white-space: pre-line;
+        }
+
+        .body p.lede::first-letter {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: 64px;
+            float: left;
+            line-height: 0.8;
+            margin: 6px 10px 0 0;
+            color: var(--amber-soft);
+        }
+
+        .body h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: 22px;
+            margin: 38px 0 14px;
+            line-height: 1.25;
+        }
+
+        .body .pull-quote {
+            margin: 38px 0;
+            padding: 4px 0 4px 26px;
+            border-left: 2px solid var(--amber);
+        }
+
+        .body .pull-quote p {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 22px;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .body .rich h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: 27px;
+            line-height: 1.25;
+            margin: 42px 0 16px;
+        }
+
+        .body .rich h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: 21px;
+            margin: 36px 0 14px;
+            line-height: 1.25;
+        }
+
+        .body .rich p {
+            font-size: 17px;
+            line-height: 1.82;
+            color: var(--paper);
+            margin-bottom: 24px;
+        }
+
+        .body .rich ul,
+        .body .rich ol {
+            margin: 0 0 24px 24px;
+            font-size: 17px;
+            line-height: 1.82;
+        }
+
+        .body .rich li {
+            margin-bottom: 8px;
+        }
+
+        .body .rich a {
+            color: var(--amber-soft);
+            text-decoration: underline;
+        }
+
+        .body .rich blockquote {
+            margin: 38px 0;
+            padding: 4px 0 4px 26px;
+            border-left: 2px solid var(--amber);
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 22px;
+            line-height: 1.45;
+        }
+
+        .copy-link {
+            margin-left: 14px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--paper-dim);
+            background: none;
+            border: 1px solid var(--rule-strong);
+            border-radius: 100px;
+            padding: 4px 12px;
+            cursor: pointer;
+            transition: color .2s, border-color .2s;
+        }
+
+        .copy-link:hover {
+            color: var(--amber-soft);
+            border-color: var(--amber-soft);
+        }
+
+        .faqs {
+            margin: 40px 0 6px;
+        }
+
+        .faqs .faqs-heading {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .faq-item {
+            margin-bottom: 22px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 15.5px;
+            margin-bottom: 9px;
+            line-height: 1.5;
+        }
+
+        .faq-a {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: rgb(211, 209, 209);
+        }
+
+        .panel-cta {
+            margin-top: 40px;
+            padding-top: 28px;
+            border-top: 1px solid var(--rule);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .panel-cta p {
+            font-size: 14.5px;
+            color: rgb(209, 203, 203);
+            flex: 1 1 320px;
+            min-width: 0;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .cta-link {
+            font-family: 'Manrope', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--rule-strong);
+            padding-bottom: 3px;
+            transition: all .25s;
+        }
+
+        .cta-link:hover {
+            color: var(--amber-soft);
+            border-color: var(--amber-soft);
+            gap: 12px;
+        }
+
+        .status {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .status h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: 32px;
+            margin-bottom: 14px;
+        }
+
+        .status p {
+            color: rgb(213, 209, 209);
+            margin-bottom: 24px;
+        }
+
+        /* ---------- More posts ---------- */
+        .more {
+            border-top: 1px solid var(--rule);
+            padding: 44px 0 70px;
+        }
+
+        .more h2 {
+            font-family: 'Space Mono', monospace;
+            font-size: 11.5px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgb(207, 202, 202);
+            margin-bottom: 22px;
+            font-weight: 400;
+        }
+
+        .more-list a {
+            display: block;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .more-list .m-cat {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            color: var(--amber-soft);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .more-list .m-title {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            font-size: 19px;
+            line-height: 1.3;
+            transition: color .2s;
+        }
+
+        .more-list a:hover .m-title {
+            color: var(--amber-soft);
+        }
+
+        .back-all {
+            display: inline-block;
+            margin-top: 24px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            border-bottom: 1px solid var(--rule-strong);
+            padding-bottom: 3px;
+        }
+
+        .back-all:hover {
+            color: var(--amber-soft);
+            border-color: var(--amber-soft);
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            border-top: 1px solid var(--line);
+            background: var(--bg-2);
+        }
+
+        .foot-promo {
+            background: linear-gradient(115deg, rgba(217, 119, 46, 0.10), rgba(169, 184, 76, 0.04));
+            border-bottom: 1px solid var(--line);
+            padding: 22px 0;
+        }
+
+        .foot-promo .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .foot-promo p {
+            font-size: 13.5px;
+            color: white;
+            max-width: 760px;
+            line-height: 1.7;
+        }
+
+        .foot-promo b {
+            color: var(--paper);
+        }
+
+        .foot-promo .btn-primary {
+            flex-shrink: 0;
+        }
+
+        .foot-contact {
+            padding: 26px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 13px;
+            color: var(--ink-dim);
+            line-height: 1.9;
+        }
+
+        .foot-contact .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            justify-content: space-between;
+        }
+
+        .foot-contact strong {
+            color: var(--paper);
+            font-weight: 700;
+        }
+
+        .foot-contact a {
+            color: var(--amber-soft);
+            font-weight: 700;
+        }
+
+        .foot-contact .fc-block {
+            max-width: 520px;
+        }
+
+        .foot-main {
+            padding: 56px 0 40px;
+        }
+
+        .foot-grid {
+            display: grid;
+            grid-template-columns: 1.3fr repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 0;
+        }
+
+        .foot-col h5 {
+            font-size: 13px;
+            color: var(--paper);
+            margin-bottom: 18px;
+            font-family: 'Space Mono';
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+
+        .foot-col a {
+            display: block;
+            font-size: 13.5px;
+            color: rgb(167, 157, 157);
+            margin-bottom: 12px;
+            transition: color .2s;
+        }
+
+        .foot-col a:hover {
+            color: var(--amber-soft);
+        }
+
+        /* ---- Blog topics: compact wrapped pill row instead of one giant
+       vertical list crammed into a footer column ---- */
+        .foot-topics {
+            padding: 30px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .foot-topics h5 {
+            font-size: 13px;
+            color: var(--paper);
+            margin-bottom: 16px;
+            font-family: 'Space Mono';
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+
+        .foot-topics-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .foot-topics-row a {
+            font-size: 12.5px;
+            color: rgb(215, 213, 213);
+            background: var(--bg-3);
+            border: 1px solid var(--line-bright);
+            border-radius: 100px;
+            padding: 7px 14px;
+            transition: border-color .2s, color .2s;
+            white-space: nowrap;
+        }
+
+        .foot-topics-row a:hover {
+            border-color: var(--amber);
+            color: var(--amber-soft);
+        }
+
+        .foot-links-line {
+            padding: 20px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            font-size: 13px;
+            color: var(--ink-dim);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 0;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .foot-links-line a {
+            color: var(--amber-soft);
+            font-weight: 700;
+        }
+
+        .foot-links-line .sep {
+            color: var(--ink-dimmer);
+            margin: 0 10px;
+        }
+
+        .foot-bank {
+            padding: 16px 0;
+            font-size: 12.5px;
+            color: rgb(218, 217, 217);
+            border-bottom: 1px solid var(--line);
+            text-align: center;
+        }
+
+        .foot-bank strong {
+            color: var(--amber-soft);
+        }
+
+        .foot-bottom {
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            color: rgb(218, 217, 217);
+            flex-wrap: wrap;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-row a {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 1px solid var(--line-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: var(--ink-dim);
+            transition: all .2s;
+        }
+
+        .social-row a:hover {
+            border-color: var(--amber);
+            color: var(--amber-soft);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- Floating WhatsApp ---------- */
+        .wa-float {
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            z-index: 70;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25D366, #128C4A);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
+            font-size: 26px;
+            color: #fff;
+            transition: transform .25s cubic-bezier(.16, .8, .24, 1);
+        }
+
+        /* ---- footer extras copied from index.html ---- */
+        .btn-primary {
+            background: var(--amber);
+            color: #0B0C0F;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 11px 22px;
+            border-radius: 10px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform .25s, background .25s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: var(--amber-soft);
+        }
+
+        .whatsapp-channel {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            width: fit-content;
+            margin: 0 24px 24px;
+            padding: 13px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--paper);
+            transition: all .25s ease;
+        }
+
+        .whatsapp-channel:hover {
+            transform: translateY(-2px);
+            border-color: rgba(37, 211, 102, 0.45);
+            background: rgba(37, 211, 102, 0.07);
+        }
+
+        .whatsapp-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            border-radius: 50%;
+            background: #25D366;
+            color: #fff;
+            font-size: 21px;
+        }
+
+        .whatsapp-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .whatsapp-content strong {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .whatsapp-content small {
+            font-size: 11px;
+            color: var(--ink-dim);
+            line-height: 1.3;
+        }
+
+        .whatsapp-arrow {
+            margin-left: 8px;
+            font-size: 19px;
+            color: var(--amber);
+            transition: transform .25s ease;
+        }
+
+        .whatsapp-channel:hover .whatsapp-arrow {
+            transform: translateX(4px);
+        }
+
+        @media (max-width: 900px) {
+            .foot-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .foot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wrap {
+                padding: 0 20px;
+            }
+
+            .article {
+                padding: 36px 20px 30px;
+            }
+        }
+
+        /* ---- mobile nav: hide desktop links, logo left, hamburger right ---- */
+        html {
+            overflow-x: hidden;
+        }
+
+        html,
+        body {
+            max-width: 100%;
+        }
+
+        img,
+        figure {
+            max-width: 100%;
+        }
+
+        .article,
+        .article h1,
+        .dek,
+        .crumbs,
+        .cat,
+        .body,
+        .faq-item {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 900px) {
+            nav .nav-links {
+                display: none !important;
+            }
+
+            nav .nav-inner {
+                flex-wrap: nowrap;
+            }
+
+            nav .logo {
+                order: 1;
+            }
+
+            nav .kadis-hamburger {
+                order: 2 !important;
+                margin-left: auto;
+            }
+
+            .kadis-mobile-drawer:not(.is-open) {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="wrap nav-inner">
+            <a class="logo" href="index.html">
+                <img src="images/KADISS.png" alt="Kadis" style="height:28px; width:auto; border-radius:8px;">
+            </a>
+            <div class="nav-links">
+                <a href="index.html#solutions">Digital Solutions</a>
+                <a href="installation.html">ICT Engineering</a>
+                <a href="staffing.html">ICT Staffing</a>
+                <a href="training.html">ICT Training</a>
+                <a href="join.html">Join our Team</a>
+                <a href="rental.html">Equipment Rentals</a>
+                <a href="Allcategory.html">Store</a>
+                <a href="blog.html">Blog</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="article" id="articleRoot">
+            <div class="status">
+                <p>Loading…</p>
+            </div>
+        </div>
+        <div class="wrap">
+            <div class="more" id="moreRoot" hidden>
+                <h2>More from the blog</h2>
+                <div class="more-list" id="moreList"></div>
+                <a class="back-all" href="blog.html">See all articles →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="foot-promo">
+            <div class="wrap">
+                <p><b>Shop & order now</b> — or place your order via phone call or WhatsApp message. We also do
+                    door-step
+                    delivery within Abuja and 4 surrounding states.</p>
+                <a class="btn-primary" href="https://wa.me/2348061379390">Order on WhatsApp →</a>
+            </div>
+        </div>
+
+        <div class="foot-contact" id="contact">
+            <div class="wrap">
+                <div class="fc-block">
+                    <strong>Office / Shop Address:</strong> Head of Service, Block B, 8th Floor (Rm 301), Federal
+                    Secretariat,
+                    CBD/Maitama, Abuja, Nigeria.
+                    — or
+                    Apo Urban Market, Apo, opposite Apo Shoprite, after NNPC/Dankogi Junction, Shop F1119, Abuja.
+                </div>
+                <div class="fc-block">
+                    <strong>WhatsApp / Hotline:</strong> <a href="tel:08061379390">0806 137 9390</a>, <a
+                        href="tel:08024207231">0802 420 7231</a><br>
+                    <strong>E-mail:</strong> <a href="mailto:kadisdigitals@gmail.com">kadisdigitals@gmail.com</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="wrap">
+
+            <!-- 1. BLOG CATEGORIES (moved up) -->
+            <div class="foot-topics">
+                <h5>Blog Categories</h5>
+                <div class="foot-topics-row" data-blog-cats>
+                </div>
+            </div>
+
+            <!-- 2. LATEST BLOG UPDATES (moved up) -->
+            <div class="foot-topics">
+                <h5>Tips, Skills, Solutions & Updates</h5>
+                <div class="foot-topics-row">
+                    <a href="tips.html#post-smart-door-lock-installation-in-abuja">Smart Door Lock Install</a>
+                    <a href="tips.html#post-smart-locks-for-schools-and-offices">Locks for Schools & Offices</a>
+                    <a href="tips.html#post-how-smart-locks-work-with-cctv-systems">Smart Locks & CCTV</a>
+                    <a href="tips.html#post-future-of-smart-lock-technology">Future of Smart Locks</a>
+                    <a href="tips.html#post-smart-secure-schools-abuja">Smart & Secure Schools</a>
+                    <a href="tips.html#post-from-manual-records-to-smart-schools">School Management Systems</a>
+                    <a href="tips.html#post-transforming-school-management-abuja">School ERP Systems</a>
+                    <a href="tips.html#post-smart-lock-installation-mistakes-to-avoid">Lock Install Mistakes</a>
+                    <a href="tips.html#post-how-to-secure-your-property-with-smart-locks">Secure Your Property</a>
+                    <a href="tips.html#post-smart-access-using-rfid-and-biometrics">RFID & Biometric Access</a>
+                    <a href="tips.html#post-best-smart-lock-brands-in-nigeria">Best Smart Lock Brands</a>
+                    <a href="tips.html#post-smart-locks-for-gates-and-main-doors">Locks for Gates & Doors</a>
+                    <a href="tips.html#post-voice-controlled-smart-locks-explained">Voice-Controlled Locks</a>
+                    <a href="tips.html#post-smart-lock-security-features-to-know">Smart Lock Features</a>
+                    <a href="tips.html#post-keyless-entry-systems-explained">Keyless Entry Systems</a>
+                    <a href="tips.html#post-smart-lock-maintenance-tips">Smart Lock Maintenance</a>
+                    <a href="tips.html#post-why-renting-event-ict-equipment-in-abuja-saves-money">Why Rent Event & ICT
+                        Gear</a>
+                    <a href="tips.html#post-abuja-equipment-rentals">Abuja Equipment Rentals</a>
+                    <a href="tips.html#post-smart-locks-with-mobile-app-control">App-Controlled Locks</a>
+                </div>
+            </div>
+
+            <!-- 3. LOGO + SHOP / SERVICES / CONTACT COLUMNS (moved down) -->
+            <div class="foot-main">
+                <div class="foot-grid">
+                    <div class="foot-col">
+                        <a class="logo" href="index.html" style="margin-bottom:16px;">
+                            <img src="images/KADISS.png" alt="Kadis"
+                                style="height:38px; width:auto; border-radius:8px;">
+                        </a>
+                        <p style="color:var(--ink-dim); font-size:13.5px; line-height:1.7; max-width:280px;">Abuja's No.
+                            1 ICT
+                            Ecosystem — gadgets, security, smart home, satellite & digital solutions, delivered
+                            door-step.</p>
+                    </div>
+                    <div class="foot-col">
+                        <h5>Shop</h5>
+                        <a href="security.html">Security Systems</a>
+                        <a href="category.html?cat=cctv-camera">CCTV Cameras</a>
+                        <a href="smart.html">Smart Home</a>
+                        <a href="wifi.html">Wifi / Mifi / Routers</a>
+                        <a href="satellite.html">Starlink</a>
+                        <a href="gadgets.html">Phone Accessories</a>
+                        <a href="ps.html">Games & Consoles</a>
+                        <a href="solar.html">Solar & Batteries</a>
+                        <a href="cables.html">Cables, Wires & Adapters</a>
+                        <a href="ict_tools.html">ICT Engineering Tools</a>
+                        <a href="electronic_converter.html">Electronic Converters & OTG</a>
+                        <a href="ringlights.html">Ring lights</a>
+                        <a href="satellite.html">Tv Decoders & Satellite Accessories</a>
+                    </div>
+                    <div class="foot-col">
+                        <h5>Services</h5>
+                        <a href="installation.html">ICT Installations & Engineering</a>
+                        <a href="techforce.html">TechForce</a>
+                        <a href="dts.html">Digital Transformation (KDTS)</a>
+                        <a href="rental.html">Equipment Rentals</a>
+                        <a href="security.html">Security Systems</a>
+                        <a href="skillab.html">Tech SkillLab</a>
+                        <a href="satelliteinstall.html">Satellite Solutions</a>
+                        <a href="smartiot.html">Smart Home & IoT</a>
+                        <a href="eventmedia.html">Event & Media</a>
+                        <a href="projects.html">Projects</a>
+                        <a href="delivery.html">Delivery</a>
+                        <a href="installation.html">Starlink Installations</a>
+                        <a href="security.html">Security Systems</a>
+                        <a href="installation.html">AC & Freezer installation</a>
+                        <a href="satelliteinstall.html">Satellite Installation</a>
+                        <a href="source.html">Request Equipment</a>
+                        <a href="training.html">ICT Training</a>
+                        <a href="join.html">Join Our Team</a>
+                    </div>
+                    <div class="foot-col">
+                        <h5>Contact</h5>
+                        <a href="tel:08024207231">0802 420 7231</a>
+                        <a href="#"> Head of Service, Block B, 8th Floor (Rm 301), Federal Secretariat, CBD/Maitama,
+                            Abuja,
+                            Nigeria.</a>
+                        <a href="#">KADIS SHOP : Apo Urban Market, Apo, opposite Apo Shoprite, after NNPC/Dankogi
+                            Junction,
+                            Shop F1119, Abuja.</a>
+                        <a href="mailto:kadisdigitals@gmail.com">kadisdigitals@gmail.com</a>
+                    </div>
+                </div><!-- /.foot-grid -->
+            </div><!-- /.foot-main -->
+
+        </div><!-- /.wrap -->
+
+
+        <div class="foot-links-line">
+            Trusted Equipment Rentals for ICT, Events & Security — <a href="rental.html">Click here to rent now</a>
+            <span class="sep">|</span>
+            <a href="index.html#faqs">Frequently Asked Questions</a>
+            <span class="sep">|</span>
+            <a href="index.html#about">About Kadis</a>
+        </div>
+
+        <div class="foot-bank">
+            <strong>NB:</strong> All payments should be made to this bank account only: E-Franky Global Services Limited
+            —
+            GTBank: 0424528897.
+        </div>
+
+        <div class="foot-bottom">
+            <span>© 2020–2026 KADISDIGITALS · All Rights Reserved</span>
+            <div class="social-row">
+                <a href="https://web.facebook.com/kadisdigitals" aria-label="Facebook">f</a>
+                <a href="https://www.instagram.com/kadisdigitals" aria-label="Instagram">ig</a>
+                <a href="https://www.youtube.com/@kadisdigitals" aria-label="YouTube">yt</a>
+                <a href="https://www.tiktok.com/@kadisdigitals" aria-label="TikTok">tt</a>
+            </div>
+            <span>Powered by E-Franky Global Services Limited</span>
+        </div>
+        <a href="https://whatsapp.com/channel/0029VaxUvHk3gvWa5WhtZ03K" class="whatsapp-channel" target="_blank"
+            rel="noopener noreferrer" aria-label="Follow KADIS ICT & Media Solutions on WhatsApp">
+            <span class="whatsapp-icon" aria-hidden="true">
+                <i class="fab fa-whatsapp"></i>
+            </span>
+
+            <span class="whatsapp-content">
+                <strong>Follow KADIS on WhatsApp</strong>
+                <small>Get updates, solutions & tech insights</small>
+            </span>
+
+            <span class="whatsapp-arrow" aria-hidden="true">→</span>
+        </a>
+    </footer>
+
+    <!-- Shared built-in posts (same file blog.html uses) -->
+    <script src="posts-data.js"></script>
+    <script>
+        const SITE = 'https://kadisdigitals.com/';
+        const SUPABASE_URL = "https://xjaieymgmhberbkbucrh.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_r86lqj5QiI3qTgXicj7Ryg_AWkXZXu6";
+
+        const SAFE_HTML = {
+            ALLOWED_TAGS: ['p', 'br', 'h3', 'h4', 'strong', 'b', 'em', 'i', 'u', 's', 'strike', 'blockquote', 'ul', 'ol', 'li', 'a', 'span', 'font', 'div'],
+            ALLOWED_ATTR: ['href', 'style', 'color', 'target', 'rel']
+        };
+        const clean = (html) => DOMPurify.sanitize(html, SAFE_HTML);
+        const RICH_HTML = {
+            ALLOWED_TAGS: ['p', 'br', 'h3', 'h4', 'strong', 'b', 'em', 'i', 'u', 's', 'strike', 'blockquote', 'ul', 'ol', 'li', 'a', 'span', 'font', 'div', 'img'],
+            ALLOWED_ATTR: ['href', 'style', 'color', 'target', 'rel', 'src', 'alt', 'class']
+        };
+
+        const slug = (new URLSearchParams(location.search).get('slug') || '').trim();
+        const root = document.getElementById('articleRoot');
+
+        let sb = null;
+        try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+        catch (e) { console.warn('Supabase failed to initialise — local posts only:', e); }
+
+        /* ---------- head helpers ---------- */
+        function setMeta(attr, key, value) {
+            let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+            if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+            el.setAttribute('content', value);
+        }
+        function setCanonical(url) {
+            let el = document.head.querySelector('link[rel="canonical"]');
+            if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el); }
+            el.href = url;
+        }
+        function absUrl(path) {
+            if (!path) return SITE + 'images/KADISS.png';
+            return /^https?:\/\//i.test(path) ? path : SITE + path.replace(/^\//, '');
+        }
+        const postUrl = (s) => `post?slug=${encodeURIComponent(s)}`;
+
+        /* ---------- data ---------- */
+        function normaliseDb(p) {
+            return {
+                slug: p.slug,
+                cats: (Array.isArray(p.cats) && p.cats.length ? p.cats : (p.cat ? [p.cat] : [])),
+                readMins: p.read_mins || 4,
+                title: p.title, dek: p.dek,
+                faqs: Array.isArray(p.faqs) ? p.faqs : [],
+                img: p.img_url || '',
+                cta: { text: p.cta_text, label: p.cta_label, href: p.cta_href },
+                body: Array.isArray(p.body) ? p.body : [],
+                date: p.created_at || ''
+            };
+        }
+
+        /* FIX 3: returns { ok, posts } so a failed or slow request is never
+           mistaken for "this article doesn't exist". */
+        async function loadDbPosts() {
+            if (!sb) return { ok: false, posts: [] };
+            try {
+                const { data, error } = await sb.from('posts').select('*')
+                    .eq('published', true).order('created_at', { ascending: false });
+                if (error || !data) return { ok: false, posts: [] };
+                return { ok: true, posts: data.map(normaliseDb) };
+            } catch (e) {
+                console.warn('Could not load admin posts:', e);
+                return { ok: false, posts: [] };
+            }
+        }
+
+        /* ---------- render ---------- */
+        function renderPost(p) {
+            /* FIX 2: canonical now uses the final address (/post?slug=...),
+               not post?slug=..., which the server redirects. */
+            const url = SITE + 'post?slug=' + encodeURIComponent(p.slug);
+            const fullTitle = `${p.title} | KADIS ICT & Engineering Solutions, Abuja`;
+            const desc = (p.dek || '').slice(0, 300);
+
+            document.title = fullTitle;
+            setMeta('name', 'description', desc);
+            setCanonical(url);
+            setMeta('property', 'og:type', 'article');
+            setMeta('property', 'og:title', p.title);
+            setMeta('property', 'og:description', desc);
+            setMeta('property', 'og:url', url);
+            setMeta('property', 'og:image', absUrl(p.img));
+            setMeta('name', 'twitter:card', 'summary_large_image');
+
+            const schema = {
+                '@context': 'https://schema.org',
+                '@type': 'Article',
+                headline: p.title,
+                description: desc,
+                image: absUrl(p.img),
+                mainEntityOfPage: url,
+                author: { '@type': 'Organization', name: 'KADIS ICT & Engineering Solutions' },
+                publisher: { '@type': 'Organization', name: 'KADIS ICT & Engineering Solutions', logo: { '@type': 'ImageObject', url: SITE + 'images/KADISS.png' } }
+            };
+            if (p.date) { schema.datePublished = p.date; schema.dateModified = p.date; }
+            const ld = document.createElement('script');
+            ld.type = 'application/ld+json';
+            ld.textContent = JSON.stringify(schema);
+            document.head.appendChild(ld);
+
+            const bodyHtml = p.body.map(block => {
+                if (block.html) return `<div class="rich">${DOMPurify.sanitize(block.html, RICH_HTML)}</div>`;
+                if (block.h4) return `<h4>${clean(block.h4)}</h4>`;
+                if (block.quote) return `<div class="pull-quote"><p>${clean(block.quote)}</p></div>`;
+                if (block.p) return `<p class="${block.lede ? 'lede' : ''}">${clean(block.p)}</p>`;
+                return '';
+            }).join('');
+
+            const faqsHtml = (p.faqs && p.faqs.length) ? `
+                <div class="faqs">
+                    <div class="faqs-heading">Frequently Asked Questions</div>
+                    ${p.faqs.map(f => `<div class="faq-item"><div class="faq-q">${clean(f.question || '')}</div><div class="faq-a">${clean(f.answer || '')}</div></div>`).join('')}
+                </div>` : '';
+
+            const ctaHtml = (p.cta && p.cta.text) ? `
+                <div class="panel-cta">
+                    <p>${clean(p.cta.text)}</p>
+                    <a class="cta-link" href="${DOMPurify.sanitize(p.cta.href || '#')}">${clean(p.cta.label || 'Learn more')} →</a>
+                </div>` : '';
+
+            root.innerHTML = `
+                <div class="crumbs">
+                    <a href="index.html">Home</a><span>›</span><a href="blog.html">Blog</a><span>›</span>${clean(p.cats.join(' · '))}
+                </div>
+                <span class="cat">${p.cats.map(c => `<a href="blog.html?cat=${encodeURIComponent(c)}">${clean(c)}</a>`).join(' · ')}</span>
+                <h1>${clean(p.title)}</h1>
+                <p class="dek">${clean(p.dek || '')}</p>
+                <div class="meta">${p.readMins} min read<button type="button" class="copy-link" id="copyLinkBtn">Copy link</button></div>
+                ${p.img ? `<figure><img src="${DOMPurify.sanitize(p.img)}" alt="${DOMPurify.sanitize(p.title)}" onerror="this.closest('figure').classList.add('img-missing');"></figure>` : ''}
+                <div class="body">${bodyHtml}</div>
+                ${faqsHtml}
+                ${ctaHtml}
+            `;
+
+            // "Copy link" button: copies this article's own address
+            const btn = document.getElementById('copyLinkBtn');
+            if (btn) btn.addEventListener('click', async () => {
+                try { await navigator.clipboard.writeText(url); }
+                catch (e) {
+                    const ta = document.createElement('textarea');
+                    ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select();
+                    try { document.execCommand('copy'); } catch (e2) { }
+                    ta.remove();
+                }
+                btn.textContent = 'Link copied ✓';
+                setTimeout(() => { btn.textContent = 'Copy link'; }, 1800);
+            });
+        }
+
+        function renderMore(current, list) {
+            const others = list.filter(p => p.slug !== current.slug);
+            const sharesCategory = (p) => p.cats.some(c => current.cats.includes(c));
+            const sameCat = others.filter(sharesCategory);
+            const rest = others.filter(p => !sharesCategory(p));
+            const picks = [...sameCat, ...rest].slice(0, 6);
+            if (!picks.length) return;
+            // The whole row is already a link to the post, so the category
+            // label here stays plain text rather than its own link — an <a>
+            // nested inside another <a> isn't valid and browsers handle it
+            // unpredictably. The clickable category links live on the main
+            // category line above the title instead.
+            document.getElementById('moreList').innerHTML = picks.map(p =>
+                `<a href="${postUrl(p.slug)}"><span class="m-cat">${clean(p.cats.join(' · '))}</span><span class="m-title">${clean(p.title)}</span></a>`
+            ).join('');
+            document.getElementById('moreRoot').hidden = false;
+        }
+
+        /* Only used when the article really doesn't exist (no slug, or the
+           database answered fine and this slug isn't in it). */
+        function renderNotFound() {
+            document.title = 'Article not found | KADIS ICT & Engineering Solutions';
+            setMeta('name', 'robots', 'noindex');
+            root.innerHTML = `
+                <div class="status">
+                    <h1>We couldn't find that article</h1>
+                    <p>The link may be old or mistyped. Browse all our articles instead.</p>
+                    <a class="cta-link" href="blog.html">Go to the blog →</a>
+                </div>`;
+        }
+
+        /* FIX 3: a failed or slow load shows a retry message and does NOT
+           add noindex, so a good article is never dropped by mistake. */
+        function renderLoadError() {
+            root.innerHTML = `
+                <div class="status">
+                    <h1>This article didn't load</h1>
+                    <p>Please check your connection and refresh the page.</p>
+                    <a class="cta-link" href="blog.html">Go to the blog →</a>
+                </div>`;
+        }
+
+        // posts-data.js entries only ever had a single .cat — this gives them
+        // a .cats array too, the same shape the database-backed posts use,
+        // so category links and "more from this category" work on every post.
+        function ensureCatsArray(p) {
+            if (Array.isArray(p.cats) && p.cats.length) return p;
+            return { ...p, cats: p.cat ? [p.cat] : [] };
+        }
+
+        /* ---------- boot ---------- */
+        (async function init() {
+            if (!slug) { renderNotFound(); return; }
+
+            let post = ALL_POSTS.find(p => p.slug === slug);
+            if (post) post = ensureCatsArray(post);
+
+            if (post) {
+                renderPost(post);
+                loadDbPosts().then(r => renderMore(post, [...r.posts, ...ALL_POSTS.map(ensureCatsArray)]));
+            } else {
+                const res = await loadDbPosts();
+                post = res.posts.find(p => p.slug === slug);
+                if (post) {
+                    renderPost(post);
+                    renderMore(post, [...res.posts, ...ALL_POSTS.map(ensureCatsArray)]);
+                } else if (!res.ok) {
+                    renderLoadError();
+                } else {
+                    renderNotFound();
+                }
+            }
+        })();
+    </script>
+    <script src="responsive.js"></script>
+    <script src="share.js"></script>
+    <script src="nav.js?v=2"></script>
+    <script src="blog-categories.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Packages Admin — KADIS</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0C0F;--bg-2:#131519;--bg-3:#1A1D22;--ink:#EDEEEC;--dim:#9A9FA8;--line:rgba(255,255,255,.13);--amber:#D9772E;--soft:#E8A15E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;padding:20px}
+h1,h2,h3{font-family:'Sora',sans-serif;letter-spacing:-.02em}
+.box{max-width:1000px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.panel{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px}
+label{display:block;font-size:12px;color:var(--dim);margin:12px 0 5px;font-weight:700}
+input,select,textarea{width:100%;background:var(--bg-3);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:11px 12px;font:inherit;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber)}
+textarea{min-height:80px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:9px;font-weight:800;font-size:13.5px;padding:11px 16px;color:var(--ink)}
+button:disabled{opacity:.5;cursor:wait}
+.p{background:var(--amber);color:#0B0C0F}.s{background:var(--bg-3);border:1px solid var(--line)}.d{background:transparent;color:#ff7a6b;border:1px solid rgba(255,122,107,.4)}
+.tabs{display:flex;gap:8px;margin-bottom:20px}.tabs button{flex:1;background:var(--bg-2);border:1px solid var(--line)}.tabs button.on{background:var(--amber);color:#0B0C0F;border-color:var(--amber)}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.item:last-child{border:none}.item b{display:block}.item small{color:var(--dim)}
+.grp{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.grp h3{font-size:15px;color:var(--soft)}
+.off{opacity:.5}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.5}
+.ok{color:#7fd48a}.err{color:#ff7a6b}
+.hide{display:none}
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px 14px;margin-top:14px;background:rgba(255,255,255,.015)}
+summary{cursor:pointer;padding:14px 0 4px;font-family:'Sora',sans-serif;font-weight:800;font-size:14.5px;color:var(--soft)}
+.eqrow{display:grid;grid-template-columns:2fr 1fr 1.3fr .6fr .8fr auto;gap:8px;margin-top:8px;align-items:center}
+.tagbox{background:var(--bg-3);border:1px dashed var(--line);border-radius:9px;padding:10px 12px;margin-top:8px;font-size:12.5px;color:var(--dim);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#tagshow{margin-top:8px;font-size:12.5px;color:var(--dim);word-break:break-word}
+.imgrow{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.prev{width:120px;height:90px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:var(--bg-3)}
+.priv{color:#ff7a6b;font-size:11px;font-weight:800;margin-left:6px}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}.eqrow{grid-template-columns:1fr 1fr}body{padding:14px}}
+</style>
+</head>
+<body>
+<div class="box">
+
+<div id="login" class="panel" style="max-width:420px;margin-top:10vh">
+  <h2 style="margin-bottom:6px">Packages Admin</h2>
+  <p class="hint">Sign in with your Supabase admin account.</p>
+  <label>Email</label><input id="em" type="email" autocomplete="username">
+  <label>Password</label><input id="pw" type="password" autocomplete="current-password">
+  <button class="p" style="margin-top:16px;width:100%" onclick="signIn()">Sign in</button>
+  <div id="lmsg" class="err hint"></div>
+</div>
+
+<div id="app" class="hide">
+  <div class="top"><h1 style="font-size:22px">ICT Installation Packages</h1>
+    <div class="acts"><a href="packages.html" target="_blank"><button class="s">View page ↗</button></a><button class="s" onclick="signOut()">Sign out</button></div></div>
+  <div class="tabs"><button id="tb1" class="on" onclick="tab(1)">Packages</button><button id="tb2" onclick="tab(2)">Categories</button></div>
+
+  <!-- ===== PACKAGES ===== -->
+  <div id="t1">
+    <div class="panel">
+      <h2 id="ftitle" style="font-size:18px">Add package</h2>
+      <p class="hint">Every field is optional. Nothing here blocks saving or publishing.</p>
+      <input type="hidden" id="pid">
+
+      <details open><summary>Basics</summary>
+        <label>Image</label>
+        <div class="imgrow">
+          <img id="prev" class="prev hide" alt="Preview">
+          <div style="flex:1;min-width:220px">
+            <input type="file" id="file" accept="image/*" class="hide" onchange="upload(this)">
+            <div class="acts">
+              <button class="s" type="button" id="upbtn" onclick="$('file').click()">Choose image from device</button>
+              <button class="d hide" type="button" id="rmimg" onclick="clearImg()">Remove image</button>
+            </div>
+            <input id="img" placeholder="…or paste an image URL (https://…)" style="margin-top:8px" oninput="showPrev()">
+            <div id="imsg" class="hint">JPG, PNG or WebP, up to 10 MB. Every image is automatically converted to a small WebP before upload.</div>
+          </div>
+        </div>
+
+        <div class="g3">
+          <div><label>Package category</label><select id="cat"></select></div>
+          <div><label>Package level</label><select id="level"></select></div>
+          <div><label>Sort order (small = first)</label><input id="sort" type="number" value="0"></div>
+        </div>
+        <div class="g2">
+          <div><label>Package name</label><input id="title" oninput="autoPkgSlug()"></div>
+          <div><label>Package slug (auto)</label><input id="slug" placeholder="cctv-essential"></div>
+        </div>
+        <label>Short description</label><input id="desc">
+        <label>Full description</label><textarea id="full"></textarea>
+        <label>Target customers</label><input id="target" placeholder="e.g. Homes, small shops, small offices">
+      </details>
+
+      <details><summary>Equipment (shown to visitors in the details popup)</summary>
+        <div id="eq"></div>
+        <button class="s" type="button" style="margin-top:10px" onclick="addEq()">+ Add equipment</button>
+        <div class="hint">Name, brand, model/specification, quantity and unit. Prices are NOT entered here — they go in "Internal costs" and stay private.</div>
+      </details>
+
+      <details><summary>What's included, add-ons &amp; exclusions</summary>
+        <label>Package features / inclusions (one per line)</label><textarea id="feat"></textarea>
+        <label>Optional add-ons (one per line)</label><textarea id="addons"></textarea>
+        <label>Exclusions (one per line)</label><textarea id="excl"></textarea>
+        <div class="g2">
+          <div><label>Warranty</label><input id="warranty" placeholder="e.g. 12 months on equipment"></div>
+          <div><label>Installation duration</label><input id="duration" placeholder="e.g. 1–2 days"></div>
+        </div>
+      </details>
+
+      <details><summary>Public price</summary>
+        <div class="g3">
+          <div><label>Price type</label>
+            <select id="pmode"><option value="fixed">Fixed price (old + new price)</option><option value="from">Starting from</option><option value="contact">Contact for price</option></select></div>
+          <div><label>Price (e.g. ₦200,000)</label><input id="price"></div>
+          <div><label>Old price (fixed only)</label><input id="old"></div>
+        </div>
+        <div class="hint">"Contact for price" ignores the price box. "Starting from" and "Contact for price" send visitors to a WhatsApp quote; only "Fixed price" shows the bank-transfer order popup.</div>
+      </details>
+
+      <details><summary>Internal costs <span class="priv">PRIVATE — never shown to visitors</span></summary>
+        <div class="g3">
+          <div><label>Equipment (₦)</label><input class="cost" id="c_equipment" type="number"></div>
+          <div><label>Accessories &amp; consumables (₦)</label><input class="cost" id="c_accessories" type="number"></div>
+          <div><label>Installation / labour (₦)</label><input class="cost" id="c_labour" type="number"></div>
+          <div><label>Configuration (₦)</label><input class="cost" id="c_configuration" type="number"></div>
+          <div><label>Transport / logistics (₦)</label><input class="cost" id="c_logistics" type="number"></div>
+          <div><label>Other charges (₦)</label><input class="cost" id="c_other" type="number"></div>
+          <div><label>Profit margin (₦)</label><input class="cost" id="c_margin" type="number"></div>
+        </div>
+        <div class="tagbox"><span>Suggested total: <b id="ctotal">₦0</b></span><button class="s" type="button" onclick="useTotal()">Use as public price</button></div>
+        <label>Internal notes</label><textarea id="c_notes"></textarea>
+      </details>
+
+      <details><summary>Search tags</summary>
+        <label>Search tags (hidden — never shown to visitors)</label>
+        <textarea id="tags" placeholder="Paste all your tags at once, separated by commas or new lines."></textarea>
+        <div class="tagbox"><span id="tagstat">No tags yet.</span>
+          <span class="acts"><button class="s" type="button" onclick="toggleTags()">Show saved tags</button><button class="d" type="button" onclick="clearTags()">Clear all tags</button></span></div>
+        <div id="tagshow" class="hide"></div>
+        <div class="hint">New tags are added to saved ones. Duplicates are removed.</div>
+      </details>
+
+      <details><summary>Visibility</summary>
+        <div class="g2">
+          <div><label>Package status</label><select id="status"><option value="published">Published (visible)</option><option value="draft">Draft (hidden)</option><option value="hidden">Hidden</option></select></div>
+          <div><label>&nbsp;</label><label style="display:flex;gap:8px;align-items:center;margin:0;padding:11px 0"><input type="checkbox" id="featured" style="width:auto"> Featured package (shown first, with a badge)</label></div>
+        </div>
+      </details>
+
+      <div class="acts" style="margin-top:16px"><button class="p" onclick="save()">Save package</button><button class="s" onclick="resetForm()">Clear</button></div>
+      <div id="msg" class="hint"></div>
+    </div>
+    <div class="panel"><h2 style="font-size:18px">All packages</h2><div id="list"></div></div>
+  </div>
+
+  <!-- ===== CATEGORIES ===== -->
+  <div id="t2" class="hide">
+    <div class="panel">
+      <h2 id="ctitle" style="font-size:18px">Add category</h2>
+      <input type="hidden" id="cid">
+      <div class="g2">
+        <div><label>Category name</label><input id="clabel" oninput="autoSlug()" placeholder="e.g. Smart Locks & Access Control"></div>
+        <div><label>Link name (auto)</label><input id="cslug" placeholder="smart-locks"></div>
+      </div>
+      <div class="g2">
+        <div><label>Icon</label><select id="cicon"></select></div>
+        <div><label>Sort order (small = first)</label><input id="csort" type="number" value="0"></div>
+      </div>
+      <label>Short description (shown under the category name)</label><input id="cblurb">
+      <label style="display:flex;gap:8px;align-items:center;margin-top:16px"><input type="checkbox" id="cact" checked style="width:auto"> Visible on the public page</label>
+      <div class="acts" style="margin-top:16px"><button class="p" onclick="saveCat()">Save category</button><button class="s" onclick="resetCat()">Clear</button></div>
+      <div id="cmsg" class="hint"></div>
+    </div>
+    <div class="panel"><h2 style="font-size:18px">All categories</h2><div id="clist"></div></div>
+  </div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
+<script>window.supabase||document.write('<script src="https://gcore.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
+<script>
+const SUPABASE_URL='https://xjaieymgmhberbkbucrh.supabase.co', SUPABASE_ANON_KEY='sb_publishable_r86lqj5QiI3qTgXicj7Ryg_AWkXZXu6';
+const BUCKET='package-images', MAX_MB=10, MAX_SIDE=1400, WEBP_QUALITY=0.82;
+const LEVELS=['Essential','Standard','Premium','Professional','Enterprise'];
+const COSTS=['equipment','accessories','labour','configuration','logistics','other','margin'];
+const ICONS=[['fa-video','Camera / CCTV'],['fa-wifi','Wi-Fi'],['fa-network-wired','Network'],['fa-solar-panel','Solar'],['fa-bolt','Power'],['fa-lock','Lock / Access'],['fa-satellite-dish','Satellite'],['fa-tv','TV'],['fa-server','Server'],['fa-house-signal','Smart home'],['fa-fire-extinguisher','Fire safety'],['fa-plug','Electrical'],['fa-microchip','Electronics'],['fa-screwdriver-wrench','Installation'],['fa-box','General'],['fa-fingerprint','Fingerprint'],['fa-clock','Attendance'],['fa-bell','Alarm'],['fa-door-open','Door phone'],['fa-phone','Phone'],['fa-fire','Fire'],['fa-road-barrier','Gates'],['fa-satellite','Starlink'],['fa-lightbulb','Lighting'],['fa-snowflake','Air conditioning'],['fa-volume-high','Sound'],['fa-display','Displays'],['fa-wand-magic-sparkles','Decorative'],['fa-fan','Ventilation'],['fa-computer','Computers'],['fa-temperature-low','Appliances'],['fa-ethernet','Fibre'],['fa-bolt-lightning','Lightning']];
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ROWS=[],CATS=[],curTags=[];
+$('cicon').innerHTML=ICONS.map(i=>`<option value="${i[0]}">${i[1]}</option>`).join('');
+$('level').innerHTML='<option value="">(no level)</option>'+LEVELS.map(l=>`<option>${l}</option>`).join('');
+
+async function init(){const{data}=await sb.auth.getSession();data.session&&show()}
+async function signIn(){const{error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error){$('lmsg').textContent=error.message;return}show()}
+async function signOut(){await sb.auth.signOut();location.reload()}
+async function show(){$('login').classList.add('hide');$('app').classList.remove('hide');await loadCats();await loadList()}
+function tab(n){[1,2].forEach(i=>{$('t'+i).classList.toggle('hide',i!==n);$('tb'+i).classList.toggle('on',i===n)})}
+function note(id,t,ok){$(id).className='hint '+(ok?'ok':'err');$(id).textContent=t}
+const lines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean);
+const slugify=s=>String(s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const naira=n=>'₦'+Math.round(n).toLocaleString('en-NG');
+
+/* ---------- equipment rows ---------- */
+function addEq(o){o=o||{};const d=document.createElement('div');d.className='eqrow';
+  d.innerHTML=`<input data-k="name" placeholder="Equipment / product" value="${esc(o.name)}"><input data-k="brand" placeholder="Brand" value="${esc(o.brand)}"><input data-k="model" placeholder="Model / spec" value="${esc(o.model)}"><input data-k="qty" placeholder="Qty" value="${esc(o.qty)}"><input data-k="unit" placeholder="Unit" value="${esc(o.unit)}"><button class="d" type="button" onclick="this.parentNode.remove()">✕</button>`;
+  $('eq').appendChild(d)}
+function getEq(){return [...document.querySelectorAll('#eq .eqrow')].map(r=>{const o={};r.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim());return o}).filter(o=>Object.values(o).some(Boolean))}
+
+/* ---------- costs ---------- */
+function calc(){const v=id=>parseFloat($('c_'+id).value)||0;return COSTS.reduce((a,k)=>a+v(k),0)}
+document.querySelectorAll('.cost').forEach(i=>i.addEventListener('input',()=>$('ctotal').textContent=naira(calc())));
+function useTotal(){const t=calc();if(t){$('price').value=naira(t)}}
+
+/* ---------- image upload (always converts to WebP) ---------- */
+function showPrev(){const u=$('img').value.trim(),p=$('prev');if(u){p.src=u;p.classList.remove('hide');$('rmimg').classList.remove('hide')}else{p.removeAttribute('src');p.classList.add('hide');$('rmimg').classList.add('hide')}}
+function clearImg(){$('img').value='';$('file').value='';showPrev();$('imsg').className='hint';$('imsg').textContent='JPG, PNG or WebP, up to '+MAX_MB+' MB. Every image is automatically converted to a small WebP before upload.'}
+async function toWebp(file){
+  const bmp=await createImageBitmap(file);
+  const sc=Math.min(1,MAX_SIDE/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  if(bmp.close)bmp.close();
+  const blob=await new Promise(r=>c.toBlob(r,'image/webp',WEBP_QUALITY));
+  if(!blob||blob.type!=='image/webp')throw new Error('WebP not supported');
+  return blob;
+}
+async function upload(inp){
+  const f=inp.files[0];if(!f)return;
+  if(!f.type.startsWith('image/')){note('imsg','Please choose an image file (JPG, PNG or WebP).');inp.value='';return}
+  if(f.size>MAX_MB*1024*1024){note('imsg','That image is too large. Maximum is '+MAX_MB+' MB.');inp.value='';return}
+  $('upbtn').disabled=true;note('imsg','Converting to WebP…',true);
+  let blob;
+  try{blob=await toWebp(f)}catch(e){
+    $('upbtn').disabled=false;inp.value='';
+    note('imsg','Could not convert this image to WebP, so it was NOT uploaded. Try a JPG or PNG, or use Chrome.');return}
+  const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.webp';
+  note('imsg','Uploading… ('+Math.round(f.size/1024)+' KB → '+Math.round(blob.size/1024)+' KB WebP)',true);
+  const{error}=await sb.storage.from(BUCKET).upload(path,blob,{cacheControl:'31536000',contentType:'image/webp'});
+  $('upbtn').disabled=false;inp.value='';
+  if(error){note('imsg','Upload failed: '+error.message);return}
+  const{data}=sb.storage.from(BUCKET).getPublicUrl(path);
+  $('img').value=data.publicUrl;showPrev();
+  note('imsg','Uploaded ('+Math.round(blob.size/1024)+' KB). Press "Save package" to keep it.',true);
+}
+
+/* ---------- tags ---------- */
+function parseTags(t){const seen=new Set(),out=[];String(t||'').split(/[,;\n|]+/).map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean).forEach(x=>{const k=x.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(x)}});return out}
+function mergeTags(a,b){return parseTags(a.concat(b).join(','))}
+function tagStat(){const add=parseTags($('tags').value);const fresh=mergeTags(curTags,add).length-curTags.length;
+  $('tagstat').innerHTML=(curTags.length?`✓ <b>${curTags.length}</b> tag${curTags.length>1?'s':''} saved`:'No tags yet')+(add.length?` · <span class="ok">+${fresh} new detected</span>`:'')}
+$('tags').addEventListener('input',tagStat);
+function toggleTags(){const e=$('tagshow');e.classList.toggle('hide');e.textContent=curTags.length?curTags.join(', '):'No saved tags.'}
+function clearTags(){if(!curTags.length&&!$('tags').value)return;if(confirm('Remove all saved tags from this package? (Applies when you press Save.)')){curTags=[];$('tags').value='';tagStat();$('tagshow').classList.add('hide')}}
+
+/* ---------- categories ---------- */
+function autoSlug(){if(!$('cid').value)$('cslug').value=slugify($('clabel').value)}
+async function loadCats(){
+  const{data,error}=await sb.from('package_categories').select('*').order('sort_order').order('id');
+  if(error){note('cmsg',error.message);CATS=[]}else CATS=data;
+  $('cat').innerHTML='<option value="">(no category)</option>'+CATS.map(c=>`<option value="${esc(c.slug)}">${esc(c.label)}</option>`).join('');
+  renderCats();
+}
+function renderCats(){
+  $('clist').innerHTML=CATS.length?CATS.map(c=>{const n=ROWS.filter(r=>r.category===c.slug).length;return `<div class="item ${c.active?'':'off'}">
+    <div><b>${esc(c.label)}</b><small>${esc(c.slug)} · ${n} package${n===1?'':'s'} · order ${c.sort_order}${c.active?'':' · hidden'}</small></div>
+    <div class="acts"><button class="p" onclick="addTo('${esc(c.slug)}')">+ Add package</button><button class="s" onclick="editCat(${c.id})">Edit</button><button class="d" onclick="delCat(${c.id})">Delete</button></div></div>`}).join(''):'<p class="hint">No categories yet. Add your first one above.</p>';
+}
+function editCat(id){const c=CATS.find(x=>x.id===id);$('cid').value=c.id;$('clabel').value=c.label;$('cslug').value=c.slug;$('cslug').readOnly=true;$('cicon').value=c.icon||'fa-box';$('csort').value=c.sort_order;$('cblurb').value=c.blurb||'';$('cact').checked=c.active;$('ctitle').textContent='Edit category';scrollTo({top:0,behavior:'smooth'})}
+function resetCat(){['cid','clabel','cslug','cblurb'].forEach(i=>$(i).value='');$('cslug').readOnly=false;$('csort').value=CATS.length+1;$('cact').checked=true;$('ctitle').textContent='Add category';note('cmsg','')}
+async function saveCat(){
+  const row={label:$('clabel').value.trim(),slug:slugify($('cslug').value||$('clabel').value),icon:$('cicon').value,blurb:$('cblurb').value.trim(),sort_order:parseInt($('csort').value)||0,active:$('cact').checked};
+  if(!row.label||!row.slug){note('cmsg','Category name is required.');return}
+  const id=$('cid').value;if(id)delete row.slug;
+  const{error}=id?await sb.from('package_categories').update(row).eq('id',id):await sb.from('package_categories').insert(row);
+  if(error){note('cmsg',error.code==='23505'?'A category with that link name already exists.':error.message);return}
+  note('cmsg','Saved.',true);resetCat();await loadCats();loadList();
+}
+function addTo(slug){tab(1);resetForm();$('cat').value=slug;$('ftitle').textContent='Add package to '+(CATS.find(c=>c.slug===slug)||{}).label;scrollTo({top:0,behavior:'smooth'});$('title').focus()}
+
+/* ---------- packages ---------- */
+function autoPkgSlug(){if(!$('pid').value&&!$('slug').dataset.manual)$('slug').value=slugify($('title').value)}
+$('slug').addEventListener('input',()=>$('slug').dataset.manual=1);
+async function loadList(){
+  const{data,error}=await sb.from('install_packages').select('*').order('sort_order');
+  if(error){note('msg',error.message);return}
+  ROWS=data;renderCats();
+  const known=new Set(CATS.map(c=>c.slug));
+  const groups=CATS.map(c=>({c:c.label,slug:c.slug,rows:ROWS.filter(r=>r.category===c.slug)}));
+  const orphan=ROWS.filter(r=>!known.has(r.category));if(orphan.length)groups.push({c:'(No category)',slug:'',rows:orphan});
+  const rank=r=>{const i=LEVELS.indexOf(r.level);return i<0?9:i};
+  $('list').innerHTML=ROWS.length||CATS.length?groups.map(g=>{g.rows.sort((a,b)=>rank(a)-rank(b));return `<div class="grp"><h3>${esc(g.c)} (${g.rows.length})</h3>${g.slug?`<button class="s" onclick="addTo('${esc(g.slug)}')">+ Add to this category</button>`:''}</div>`+
+   (g.rows.length?g.rows.map(r=>{const st=r.status||(r.active?'published':'hidden');return `<div class="item ${st==='published'?'':'off'}"><div><b>${esc(r.title||'(Untitled package)')}${r.featured?' ★':''}</b><small>${esc(r.level||'no level')} · ${esc(r.pricing_mode==='contact'?'Contact for price':(r.price||'no price'))} · ${(r.tags||[]).length} tags · ${st}</small></div>
+    <div class="acts"><button class="s" onclick="edit(${r.id})">Edit</button><button class="s" onclick="toggle(${r.id})">${st==='published'?'Hide':'Publish'}</button><button class="d" onclick="del(${r.id})">Delete</button></div></div>`}).join(''):'<p class="hint">Nothing here yet.</p>')}).join(''):'<p class="hint">No packages yet.</p>';
+}
+async function edit(id){const r=ROWS.find(x=>x.id===id);
+  resetForm();
+  $('pid').value=r.id;$('cat').value=r.category||'';$('level').value=r.level||'';$('sort').value=r.sort_order;$('title').value=r.title||'';$('slug').value=r.slug||'';$('desc').value=r.description||'';
+  $('full').value=r.full_description||'';$('target').value=r.target_customers||'';(r.equipment||[]).forEach(addEq);
+  $('feat').value=(r.features||[]).join('\n');$('addons').value=(r.addons||[]).join('\n');$('excl').value=(r.exclusions||[]).join('\n');
+  $('warranty').value=r.warranty||'';$('duration').value=r.duration||'';
+  $('pmode').value=r.pricing_mode||'fixed';$('old').value=r.old_price||'';$('price').value=r.price||'';$('img').value=r.image_url||'';
+  $('status').value=r.status||(r.active?'published':'hidden');$('featured').checked=!!r.featured;
+  showPrev();curTags=r.tags||[];tagStat();
+  const{data}=await sb.from('package_costs').select('*').eq('package_id',id).maybeSingle();
+  if(data){COSTS.forEach(k=>$('c_'+k).value=data[k]??'');$('c_notes').value=data.notes||'';$('ctotal').textContent=naira(calc())}
+  document.querySelectorAll('#t1 details').forEach(d=>d.open=true);
+  $('ftitle').textContent='Edit package';tab(1);scrollTo({top:0,behavior:'smooth'})}
+function resetForm(){['pid','title','slug','desc','full','target','feat','addons','excl','warranty','duration','old','price','img','tags','c_notes',...COSTS.map(k=>'c_'+k)].forEach(i=>$(i).value='');
+  $('eq').innerHTML='';delete $('slug').dataset.manual;$('file').value='';$('sort').value=0;$('level').value='';$('pmode').value='fixed';$('status').value='published';$('featured').checked=false;$('ctotal').textContent='₦0';
+  curTags=[];$('tagshow').classList.add('hide');tagStat();showPrev();$('ftitle').textContent='Add package';note('msg','')}
+async function save(){
+  const status=$('status').value;
+  const row={category:$('cat').value||null,level:$('level').value||null,title:$('title').value.trim()||null,slug:slugify($('slug').value||$('title').value)||null,
+    description:$('desc').value.trim()||null,full_description:$('full').value.trim()||null,target_customers:$('target').value.trim()||null,
+    equipment:getEq(),features:lines($('feat').value),addons:lines($('addons').value),exclusions:lines($('excl').value),
+    warranty:$('warranty').value.trim()||null,duration:$('duration').value.trim()||null,
+    pricing_mode:$('pmode').value,old_price:$('old').value.trim()||null,price:$('price').value.trim()||null,
+    image_url:$('img').value.trim()||null,sort_order:parseInt($('sort').value)||0,
+    featured:$('featured').checked,status:status,active:status==='published',tags:mergeTags(curTags,parseTags($('tags').value))};
+  const id=$('pid').value;
+  const q=id?sb.from('install_packages').update(row).eq('id',id).select('id').single():sb.from('install_packages').insert(row).select('id').single();
+  const{data,error}=await q;
+  if(error){note('msg',error.message);return}
+  const cost={package_id:data.id,notes:$('c_notes').value.trim()||null,updated_at:new Date().toISOString()};
+  COSTS.forEach(k=>cost[k]=$('c_'+k).value===''?null:parseFloat($('c_'+k).value));
+  const ce=await sb.from('package_costs').upsert(cost);
+  const n=row.tags.length;
+  resetForm();note('msg',`Saved${ce.error?' (internal costs not saved: '+ce.error.message+')':''}. ${n} tag${n===1?'':'s'} stored.`,!ce.error);loadList();
+}
+async function toggle(id){const r=ROWS.find(x=>x.id===id);const pub=(r.status||(r.active?'published':'hidden'))==='published';await sb.from('install_packages').update({status:pub?'hidden':'published',active:!pub}).eq('id',id);loadList()}
+async function del(id){
+  if(!confirm('Delete this package permanently?'))return;
+  const a=await sb.from('package_costs').delete().eq('package_id',id);
+  if(a.error){alert('Could not delete the package costs: '+a.error.message);return}
+  const b=await sb.from('install_packages').delete().eq('id',id).select('id');
+  if(b.error){alert('Could not delete: '+b.error.message);return}
+  if(!b.data||!b.data.length){alert('Nothing was deleted. The database is blocking it (permissions).');return}
+  loadList();
+}
+
+async function delCat(id){
+  const c=CATS.find(x=>x.id===id);
+  const pk=ROWS.filter(r=>r.category===c.slug);
+  const q=pk.length?`Delete category "${c.label}" AND its ${pk.length} package(s)? This cannot be undone.`:`Delete category "${c.label}"?`;
+  if(!confirm(q))return;
+  if(pk.length){
+    const ids=pk.map(r=>r.id);
+    const a=await sb.from('package_costs').delete().in('package_id',ids);
+    if(a.error){alert('Could not delete the package costs: '+a.error.message);return}
+    const b=await sb.from('install_packages').delete().in('id',ids).select('id');
+    if(b.error){alert('Could not delete the packages: '+b.error.message);return}
+    if((b.data||[]).length!==ids.length){alert('Some packages were not deleted. The database is blocking it (permissions).');return}
+  }
+  const d=await sb.from('package_categories').delete().eq('id',id).select('id');
+  if(d.error){alert('Could not delete: '+d.error.message);return}
+  if(!d.data||!d.data.length){alert('Nothing was deleted. The database is blocking it (permissions).');return}
+  await loadCats();await loadList();
+}
+</script>
+</body>
+</html>

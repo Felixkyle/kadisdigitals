@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<title>KADIS one-time product import</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>body{font-family:system-ui,sans-serif;background:#0B0C0F;color:#EDEEEC;max-width:720px;margin:40px auto;padding:0 20px}
+button{background:#D9772E;border:0;color:#120a03;font-weight:700;padding:12px 22px;border-radius:10px;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}#log{background:#131519;border:1px solid #333;border-radius:10px;padding:14px;margin-top:18px;white-space:pre-wrap;font:13px/1.6 monospace;max-height:420px;overflow:auto}</style></head>
+<body>
+<h2>KADIS one-time product import</h2>
+<p>Sign in to the admin first (same browser), as <b>Super admin</b>. Then click the button. It is safe to click again: products already imported are skipped.</p>
+<button id="go">Import products</button>
+<div id="log">Ready.</div>
+<script>
+const sb=supabase.createClient("https://xjaieymgmhberbkbucrh.supabase.co","sb_publishable_r86lqj5QiI3qTgXicj7Ryg_AWkXZXu6");
+const log=t=>{const l=document.getElementById('log');l.textContent+='\n'+t;l.scrollTop=l.scrollHeight};
+document.getElementById('go').onclick=async function(){
+  this.disabled=true;
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session){log('Not signed in. Open the admin page, sign in, then come back here.');this.disabled=false;return}
+    const {data:role}=await sb.rpc('kadis_role');
+    if(role!=='admin'){log('Your account is not Super admin ('+role+'). Stopping.');this.disabled=false;return}
+    log('Loading data file…');
+    const items=await (await fetch('kadis-import-data.json?'+Date.now())).json();
+    log(items.length+' products in file. Checking what already exists…');
+    const have=new Set(), names=new Set(); let from=0;
+    while(true){
+      const {data,error}=await sb.from('products').select('legacy_id,name,category').range(from,from+999);
+      if(error)throw error; (data||[]).forEach(r=>{if(r.legacy_id)have.add(r.legacy_id);names.add((r.category+'|'+(r.name||'').toLowerCase()))});
+      if(!data||data.length<1000)break; from+=1000;
+    }
+    const todo=items.filter(p=>!have.has(p.legacy_id)&&!names.has(p.category+'|'+p.name.toLowerCase()));
+    log(todo.length+' new products to add ('+(items.length-todo.length)+' already there).');
+    let done=0;
+    for(let i=0;i<todo.length;i+=25){
+      const batch=todo.slice(i,i+25);
+      const rows=batch.map(p=>({legacy_id:p.legacy_id,category:p.category,subcategory:p.subcategory,name:p.name,price:p.price,old_price:p.old_price,tag:p.tag,status:'in_stock',is_published:true,image_url:p.image_url,short_description:p.short_description,full_description:p.full_description,sort_order:0}));
+      const {data,error}=await sb.from('products').insert(rows).select('id,legacy_id');
+      if(error){log('ERROR at batch '+(i/25+1)+': '+error.message);this.disabled=false;return}
+      const idOf=Object.fromEntries(data.map(r=>[r.legacy_id,r.id]));
+      const imgs=[];batch.forEach(p=>(p.extra||[]).forEach((u,n)=>{if(idOf[p.legacy_id])imgs.push({product_id:idOf[p.legacy_id],image_url:u,sort_order:n+1})}));
+      if(imgs.length){const r=await sb.from('product_images').insert(imgs);if(r.error)log('Extra pictures warning: '+r.error.message)}
+      done+=data.length;log('Added '+done+' / '+todo.length);
+    }
+    log('\nDONE. '+done+' products imported. Open the admin and press Ctrl+F5.');
+  }catch(e){log('ERROR: '+(e.message||e))}
+  this.disabled=false;
+};
+</script></body></html>
